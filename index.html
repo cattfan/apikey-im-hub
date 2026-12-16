@@ -3,110 +3,234 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>APIKEY.IM, AI API Payout Calculator and 26-Channel Buyback Ledger</title>
+  <title>APIKEY.IM — Interactive AI API Payout Studio &amp; 26-Channel Buyback Ledger</title>
   <meta name="description" content="Calculate verified Dec 16, 2026 payouts across 26 Claude, Gemini Vertex AI, Google AI Studio, AWS Bedrock, and Azure OpenAI supplier channels with instant Tron USDT TRC20 settlement." />
   <meta name="keywords" content="APIKEY.IM, AI API payout calculator, sell Claude API credits, monetize Google Vertex AI quota, Google AI Studio buyback, Azure OpenAI credits, USDT TRC20, public-apis AI, API额度变现" />
-  <meta property="og:title" content="APIKEY.IM, Sell Idle AI Quota for Tron USDT" />
+  <meta property="og:title" content="APIKEY.IM — Sell Idle AI Quota for Instant Tron USDT" />
   <meta property="og:description" content="26 live buyback channels up to 150% on Vertex AI and 68.75% on Claude API, settled in Tron USDT TRC20 in 1 to 2 minutes." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://cattfan.github.io/apikey-im-hub/" />
   <link rel="canonical" href="https://cattfan.github.io/apikey-im-hub/" />
-  <link rel="preconnect" href="https://api.fontshare.com" />
-  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
-  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,700&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111316'/%3E%3Cpath d='M9 22L16 9l4.2 7.5M12.2 19h8.6M20.5 11.5L23 16l-2.5 4.5' stroke='%230b8457' stroke-width='2.6' stroke-linecap='square' fill='none'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5.2.5/index.css" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0b0e'/%3E%3Cpath d='M9 22L16 9l4.2 7.5M12.2 19h8.6M20.5 11.5L23 16l-2.5 4.5' stroke='%2310b981' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
+  <div class="scroll-progress-bar" id="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header">
     <div class="frame nav-row">
-      <a class="wordmark" href="./index.html">APIKEY.IM</a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#calculator">Calculator</a>
-        <a href="#rates-table">Rates</a>
-        <a href="#public-apis-tab" data-activate-tab="public-apis-tab">Public APIs</a>
-        <a href="#guides">Playbooks</a>
-        <a href="https://t.me/apikeyim" target="_blank" rel="noopener noreferrer">Telegram</a>
-      </nav>
-      <a class="btn-solid nav-cta" href="https://www.apikey.im/register?ref=D4E9C4460E04" target="_blank" rel="noopener noreferrer">Start selling</a>
+      <a class="brand-cluster" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M5 18L11.5 5.5L15.5 13M8.5 15H16.5M16.5 8.5L19.5 12L16.5 15.5" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="wordmark">APIKEY.IM</span>
+        <span class="brand-index">/ 001-026</span>
+      </a>
+
+      <div class="nav-pill-shell" id="nav-pill-shell">
+        <span class="nav-pill-indicator" id="nav-pill-indicator" aria-hidden="true"></span>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#calculator">Calculator</a>
+          <a href="#bento-edge">Highlights</a>
+          <a href="#stages">Process</a>
+          <a href="#rates-table">26 Rates</a>
+          <a href="#public-apis-tab" data-activate-tab="public-apis-tab">Public APIs</a>
+          <a href="#guides">Playbooks</a>
+        </nav>
+      </div>
+
+      <div class="nav-right">
+        <span class="studio-status-chip"><span class="live-dot" aria-hidden="true"></span>DEC 16 LIVE</span>
+        <a class="btn-obsidian btn-sm" href="https://www.apikey.im/register?ref=D4E9C4460E04" target="_blank" rel="noopener noreferrer">
+          Start selling <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- HERO: Photograph for a letter -->
-    <section class="frame hero-stage" aria-labelledby="hero-title">
-      <div class="hero-center">
-        <h1 id="hero-title" class="hero-sentence">
-          <span class="hero-word-mask"><span class="hero-word-inner" style="--i:0">Sell idle</span></span>
-          <span class="hero-glyph-frame" data-shutter>
-            <img src="./media/img-fiber-corridor.jpg" width="1344" height="756" fetchpriority="high" alt="Dark concrete server corridor with a single emerald fiber line" />
+    <!-- HERO: Canvas-UI Interactive Backdrop + Studio Omni Command Bar + Kinetic Mona Sans -->
+    <section class="hero-section" aria-labelledby="hero-title">
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+
+      <div class="frame hero-inner">
+        <div class="hero-studio-meta">
+          <span>LIQUIDITY STUDIO / 001-026</span>
+          <div class="meta-badges">
+            <span>VERIFIED PAYOUTS</span>
+            <span class="meta-pill">VERTEX 150%</span>
+            <span class="meta-pill dark">TRON USDT · 1-2 MIN</span>
+          </div>
+        </div>
+
+        <!-- Tactile Floating Omni-Search Bar (⌘K) -->
+        <div class="omni-bar-wrap">
+          <div class="omni-bar">
+            <button type="button" class="omni-stack-badge" id="open-cmd-btn" aria-label="Open 26-channel command palette">
+              <span>The ledger</span>
+              <span class="omni-count">26</span>
+            </button>
+            <div class="omni-input-box">
+              <svg class="omni-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input id="omni-input" class="omni-input" type="search" autocomplete="off" placeholder="Search 26 AI channels or type $5000 Vertex, Claude, Azure..." aria-label="Search 26 AI buyback channels" />
+            </div>
+            <button type="button" class="omni-kbd" id="omni-kbd-btn" title="Open command palette">&#8984;K</button>
+            <button type="button" class="omni-submit" id="omni-go-btn" aria-label="Jump to payout calculator">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+              </svg>
+            </button>
+          </div>
+          <div class="omni-results" id="omni-results" hidden></div>
+        </div>
+
+        <h1 id="hero-title" class="hero-headline">
+          <span class="hero-word" style="--i:0">Sell</span>
+          <span class="hero-word" style="--i:1">idle</span>
+          <span class="hero-word" style="--i:2">AI</span>
+          <span class="hero-word" style="--i:3">quota</span>
+          <br />
+          <span class="hero-word" style="--i:4">for</span>
+          <span class="hero-capsule hero-word" style="--i:5">
+            <img src="./media/img-fiber-corridor.jpg" width="1344" height="756" fetchpriority="high" alt="Dark concrete server corridor with emerald fiber optic line" />
           </span>
-          <span class="hero-word-mask"><span class="hero-word-inner" style="--i:1">AI quota</span></span>
+          <span class="hero-word" style="--i:6">instant</span>
+          <span class="hero-word" style="--i:7">USDT.</span>
         </h1>
+
+        <p class="hero-sub">
+          Turn unused Google Vertex AI, AI Studio, Claude, AWS Bedrock, and Azure OpenAI credits into automated Tron USDT (TRC20) settlements in 1 to 2 minutes.
+        </p>
+
+        <div class="hero-cta-row">
+          <a class="btn-solid btn-lg" href="https://www.apikey.im/register?ref=D4E9C4460E04" target="_blank" rel="noopener noreferrer">
+            Start selling now <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <button type="button" class="copy-pill" id="copy-ref-btn" data-copy="D4E9C4460E04">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="copy-ref-status">Ref D4E9C4460E04</span>
+          </button>
+          <a class="btn-ghost" href="https://t.me/apikeyim" target="_blank" rel="noopener noreferrer">
+            Telegram @apikeyim
+          </a>
+        </div>
+
+        <div class="hero-quick-chips" aria-label="Quick channel presets">
+          <button type="button" class="quick-chip" data-quick-channel="gemini-google-vertex">gemini-google-vertex <strong>150%</strong></button>
+          <button type="button" class="quick-chip" data-quick-channel="gemini-google-aistudio">gemini-google-aistudio <strong>100%</strong></button>
+          <button type="button" class="quick-chip" data-quick-channel="claude-anthropic">claude-anthropic <strong>68.75%</strong></button>
+          <button type="button" class="quick-chip" data-quick-channel="claude-max-plan">claude-max-plan <strong>37.5%</strong></button>
+          <button type="button" class="quick-chip" data-quick-channel="gpt-azure">gpt-azure EASTUS2 <strong>26.4%</strong></button>
+        </div>
       </div>
 
-      <div class="hero-bottom">
-        <p class="hero-support" data-load style="--d:340ms">
-          Turn unused Google Vertex AI, AI Studio, Claude, AWS Bedrock and Azure credits into Tron USDT within two minutes.
-        </p>
-        <div class="hero-actions" data-load style="--d:440ms">
-          <button type="button" class="copy-code-btn" id="copy-ref-btn" data-copy="D4E9C4460E04">
-            <span id="copy-ref-status">Code D4E9C4460E04</span>
-          </button>
-          <a class="text-link" href="https://t.me/apikeyim" target="_blank" rel="noopener noreferrer">Telegram @apikeyim</a>
-          <a class="btn-solid" href="https://www.apikey.im/register?ref=D4E9C4460E04" target="_blank" rel="noopener noreferrer">Start selling</a>
+      <!-- UI-Layouts Infinite Telemetry Marquee -->
+      <div class="marquee-band" aria-label="Live buyback rates marquee">
+        <div class="marquee-track" id="marquee-track">
+          <span class="marquee-item">gemini-google-vertex <span class="marquee-rate">120% / 150%</span></span>
+          <span class="marquee-item">gemini-google-aistudio <span class="marquee-rate">80% / 100%</span></span>
+          <span class="marquee-item">gemini-openrouter <span class="marquee-rate">80% / 100%</span></span>
+          <span class="marquee-item">claude-anthropic <span class="marquee-rate">55% / 68.75%</span></span>
+          <span class="marquee-item">claude-openrouter <span class="marquee-rate">55% / 68.75%</span></span>
+          <span class="marquee-item">claude-aws-bedrock <span class="marquee-rate">48% / 60%</span></span>
+          <span class="marquee-item">claude-max-plan <span class="marquee-rate hot">HIKED 37.5%</span></span>
+          <span class="marquee-item">gemini-ultra-plan <span class="marquee-rate hot">HIKED 37.5%</span></span>
+          <span class="marquee-item">gpt-azure EASTUS2 <span class="marquee-rate hot">URGENT 26.4%</span></span>
+          <span class="marquee-item">TRON USDT TRC20 <span class="marquee-rate">1-2 MIN · $10K INSTANT</span></span>
+          <!-- Duplicate track for seamless loop -->
+          <span class="marquee-item" aria-hidden="true">gemini-google-vertex <span class="marquee-rate">120% / 150%</span></span>
+          <span class="marquee-item" aria-hidden="true">gemini-google-aistudio <span class="marquee-rate">80% / 100%</span></span>
+          <span class="marquee-item" aria-hidden="true">gemini-openrouter <span class="marquee-rate">80% / 100%</span></span>
+          <span class="marquee-item" aria-hidden="true">claude-anthropic <span class="marquee-rate">55% / 68.75%</span></span>
+          <span class="marquee-item" aria-hidden="true">claude-openrouter <span class="marquee-rate">55% / 68.75%</span></span>
+          <span class="marquee-item" aria-hidden="true">claude-aws-bedrock <span class="marquee-rate">48% / 60%</span></span>
+          <span class="marquee-item" aria-hidden="true">claude-max-plan <span class="marquee-rate hot">HIKED 37.5%</span></span>
+          <span class="marquee-item" aria-hidden="true">gemini-ultra-plan <span class="marquee-rate hot">HIKED 37.5%</span></span>
+          <span class="marquee-item" aria-hidden="true">gpt-azure EASTUS2 <span class="marquee-rate hot">URGENT 26.4%</span></span>
+          <span class="marquee-item" aria-hidden="true">TRON USDT TRC20 <span class="marquee-rate">1-2 MIN · $10K INSTANT</span></span>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 1: Live Calculator Workbench + Ambient Studio Loop -->
-    <section id="calculator" class="frame band-section" aria-labelledby="calc-heading">
+    <!-- SECTION 1: INTERACTIVE WORKBENCH + 3D-TILT SETTLEMENT RECEIPT -->
+    <section id="calculator" class="frame section-block" aria-labelledby="calc-heading">
+      <span class="section-kicker"><span class="live-dot" aria-hidden="true"></span>INTERACTIVE PAYOUT ENGINE</span>
+      <h2 id="calc-heading" class="section-title" data-reveal>Model your live USDT settlement</h2>
+      <p class="section-desc" data-reveal style="--rd:60ms">
+        Pick any of the 26 verified channels, drag your monthly volume, stack multiple cloud accounts, or simulate Tier-2 referral rewards in real time.
+      </p>
+
       <div class="workbench-grid">
-        <div class="workbench-side">
-          <h2 id="calc-heading" class="section-heading" data-reveal>Calculate your USDT payout</h2>
-          <p class="workbench-lead" data-reveal style="--rd:80ms">
-            Choose any of the 26 active channels, adjust monthly API usage, or stack multiple cloud accounts into one live payout model.
-          </p>
+        <div class="workbench-left">
+          <!-- Interactive 3D-Tilt Live Settlement Receipt Card -->
+          <div class="tilt-card-wrap" data-reveal>
+            <div class="settlement-card" id="tilt-card">
+              <div class="settlement-card-top">
+                <span class="settlement-chip"><span class="live-dot" aria-hidden="true"></span>LIVE ESTIMATE</span>
+                <span class="settlement-channel" id="card-channel-label">gemini-google-vertex</span>
+              </div>
+              <p class="settlement-amount-label">Monthly suggested payout</p>
+              <p class="settlement-amount" id="card-suggested-out">$1,200.00 USDT</p>
+              <p class="settlement-range" id="card-max-out">Up to $1,500.00 USDT at 150% max</p>
+              <div class="settlement-divider"></div>
+              <div class="settlement-meta-grid">
+                <div>
+                  <span class="settlement-meta-label">NETWORK</span>
+                  <span class="settlement-meta-val">Tron TRC20 · 1-2m</span>
+                </div>
+                <div>
+                  <span class="settlement-meta-label">INSTANT LIMIT</span>
+                  <span class="settlement-meta-val">$10,000 / req</span>
+                </div>
+                <div>
+                  <span class="settlement-meta-label">INVITE CODE</span>
+                  <span class="settlement-meta-val">D4E9C4460E04</span>
+                </div>
+                <div>
+                  <span class="settlement-meta-label">ANNUALIZED</span>
+                  <span class="settlement-meta-val" id="card-annual-out">$14,400.00</span>
+                </div>
+              </div>
+            </div>
+          </div>
 
-          <figure class="studio-reel-frame" data-reveal style="--rd:120ms">
-            <video src="./media/hero-loop.mp4" poster="./media/hero-poster.jpg" width="1280" height="800" autoplay muted loop playsinline aria-label="APIKEY.IM ambient architectural compute reel"></video>
-          </figure>
-          <p class="media-caption">Watch all eight supplier walkthrough videos on Telegram @apikeyim.</p>
-
-          <div class="key-facts" data-reveal style="--rd:160ms">
-            <div>
-              <p class="fact-big">150%</p>
-              <p class="fact-sub">Peak Vertex AI rate</p>
-            </div>
-            <div>
-              <p class="fact-big">1 to 2 min</p>
-              <p class="fact-sub">Tron USDT settlement</p>
-            </div>
-            <div>
-              <p class="fact-big">$10,000</p>
-              <p class="fact-sub">Instant payout limit</p>
-            </div>
-            <div>
-              <p class="fact-big">26</p>
-              <p class="fact-sub">Verified Dec 16 channels</p>
+          <!-- Ambient Architectural Reel -->
+          <div class="studio-media-card" data-reveal style="--rd:90ms">
+            <video src="./media/hero-loop.mp4" poster="./media/hero-poster.jpg" width="1280" height="800" autoplay muted loop playsinline aria-label="APIKEY.IM architectural compute ambiance"></video>
+            <div class="studio-media-bar">
+              <span>8 supplier setup Reels live on Telegram</span>
+              <a href="https://t.me/apikeyim" target="_blank" rel="noopener noreferrer">WATCH @APIKEYIM &rarr;</a>
             </div>
           </div>
         </div>
 
-        <div class="workbench-app" data-ui data-reveal style="--rd:100ms">
-          <div class="tabs" role="tablist" aria-label="Workbench modes">
-            <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="payout-tab">Supplier payout</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="referral-tab">Referral rewards</button>
-            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="public-apis-tab">Public AI APIs</button>
+        <!-- SmoothUI Tactile Workbench -->
+        <div class="spotlight-card workbench-app" data-spotlight data-reveal style="--rd:70ms">
+          <div class="tabs-shell" id="tabs-shell">
+            <span class="tabs-indicator" id="tabs-indicator" aria-hidden="true"></span>
+            <div class="tabs" role="tablist" aria-label="Workbench modes">
+              <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="payout-tab">Supplier payout</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="referral-tab">Referral rewards</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="public-apis-tab">Public AI APIs</button>
+            </div>
           </div>
 
           <div id="payout-tab" class="tab-panel active" role="tabpanel">
             <div class="field">
               <div class="field-head">
-                <label for="channel-select">Supplier channel</label>
+                <label for="channel-select">Supplier channel (26 active)</label>
                 <span class="field-meta" id="selected-provider-tag">GEMINI</span>
               </div>
               <select id="channel-select"></select>
@@ -115,7 +239,7 @@
             <div class="field">
               <div class="field-head">
                 <label for="monthly-usd">Monthly eligible API usage (USD)</label>
-                <span class="field-meta" id="usage-slider-label">$1,000 / mo</span>
+                <span class="field-meta" id="usage-slider-label">$1,000 / MO</span>
               </div>
               <input id="monthly-usd" type="number" min="0" step="50" value="1000" />
               <input id="monthly-slider" class="range-slider" type="range" min="100" max="25000" step="100" value="1000" aria-label="Monthly eligible API usage slider" />
@@ -143,10 +267,12 @@
 
             <div class="annual-strip">
               <span>Annualized (suggested): <strong class="num" id="annual-suggested-out">$14,400.00 USDT</strong></span>
-              <span>Tron USDT TRC20, 1 to 2 min</span>
+              <span class="pixel-tag">TRON USDT · 1-2 MIN</span>
             </div>
 
-            <button type="button" class="btn-ink" id="add-portfolio-btn">Add channel to stack</button>
+            <button type="button" class="btn-obsidian btn-sm" id="add-portfolio-btn">
+              + Add channel to monthly stack
+            </button>
 
             <div class="portfolio-box" id="portfolio-box" hidden>
               <div class="portfolio-head">
@@ -161,10 +287,10 @@
             </div>
 
             <p class="rule-note">
-              <strong>Quote Settings rule (Guide 04):</strong> Set your channel quote inside APIKEY.IM before uploading any key, otherwise system default pricing applies.
+              <strong>Quote Settings rule (Guide 04):</strong> Configure your quote inside APIKEY.IM before uploading keys, otherwise system default pricing applies.
             </p>
             <p class="rule-note security">
-              <strong>Security rule:</strong> Never share API keys, passwords or tokens in chat. Upload keys strictly inside the official APIKEY.IM portal.
+              <strong>Security rule:</strong> Never share API keys, passwords, or tokens in chat. Upload keys strictly inside the official APIKEY.IM portal.
             </p>
           </div>
 
@@ -184,14 +310,14 @@
 
             <div class="ref-three">
               <div class="readout-tile">
-                <p class="readout-name">Tier 1 (10%, cap 100)</p>
+                <p class="readout-name">Tier 1 (10%)</p>
                 <p class="readout-val" id="ref-tier1-out">$1,000.00</p>
-                <p class="readout-rate">Per supplier</p>
+                <p class="readout-rate">Cap 100 / supplier</p>
               </div>
               <div class="readout-tile">
-                <p class="readout-name">Tier 2 (5% extra)</p>
+                <p class="readout-name">Tier 2 (5%)</p>
                 <p class="readout-val" id="ref-tier2-out">$75.00</p>
-                <p class="readout-rate" id="ref-tier2-status">Tier 2 active at 1,000 USDT</p>
+                <p class="readout-rate" id="ref-tier2-status">Active at 1,000 USDT</p>
               </div>
               <div class="readout-tile emphasis">
                 <p class="readout-name">Total rewards</p>
@@ -202,7 +328,7 @@
 
             <div class="progress-box">
               <div class="progress-head">
-                <span>Progress toward 1,000 USDT Tier 2 threshold</span>
+                <span>Progress toward 1,000 USDT Tier-2 threshold</span>
                 <strong class="num" id="ref-progress-pct">100%</strong>
               </div>
               <div class="progress-track">
@@ -211,16 +337,16 @@
             </div>
 
             <p class="rule-note">
-              <strong>Official referral rules (Guide 07):</strong> Tier 1 pays 10% up to 100 USDT per supplier. Reaching 1,000 USDT cumulative rewards activates Tier 2 at 5% on additional earnings beyond each supplier's first $1,000 tier.
+              <strong>Official referral rules (Guide 07):</strong> Tier 1 pays 10% up to 100 USDT per supplier. Reaching 1,000 USDT cumulative rewards activates uncapped 5% Tier 2 on earnings beyond each supplier's first $1,000.
             </p>
           </div>
 
           <div id="public-apis-tab" class="tab-panel" role="tabpanel">
             <p class="rule-note" style="margin-top: 0; margin-bottom: 16px;">
-              Cross-referencing <a href="https://github.com/public-apis/public-apis" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">public-apis/public-apis</a> AI, ML and Cloud entries with live APIKEY.IM buyback channels.
+              Cross-referencing <a href="https://github.com/public-apis/public-apis" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">public-apis/public-apis</a> AI, ML &amp; Cloud ecosystems with verified APIKEY.IM buyback rates.
             </p>
             <div class="field">
-              <label for="public-api-search">Filter public AI and Cloud APIs</label>
+              <label for="public-api-search">Filter public AI &amp; Cloud APIs</label>
               <input id="public-api-search" type="search" placeholder="Search Vertex, Anthropic, Azure, OpenRouter, Grok..." />
             </div>
             <div class="table-wrap">
@@ -243,243 +369,337 @@
       </div>
     </section>
 
-    <!-- SECTION 2: Statement, table pushed right (26-Channel Ledger) -->
-    <section id="rates-table" class="frame band-section" aria-labelledby="ledger-heading">
-      <h2 id="ledger-heading" class="ledger-heading" data-reveal>Twenty-six live buyback channels</h2>
+    <!-- SECTION 2: GAPLESS SPOTLIGHT BENTO GRID -->
+    <section id="bento-edge" class="frame section-block" aria-labelledby="bento-heading">
+      <span class="section-kicker">VERIFIED MARKET HIGHLIGHTS</span>
+      <h2 id="bento-heading" class="section-title" data-reveal>Built for high-volume AI credit suppliers</h2>
 
-      <div class="ledger-layout">
-        <div class="ledger-left">
-          <figure class="ledger-photo drift-media" data-reveal style="--rd:60ms">
-            <img src="./media/img-compute-hall.jpg" width="864" height="1152" loading="lazy" alt="Minimalist concrete compute hall with dark anodized server racks in directional daylight" />
-          </figure>
-          <div class="ledger-urgent" data-reveal style="--rd:120ms">
-            <strong>Urgent demand: GPT-6.3-Astra in Azure EastUS2.</strong>
-            Azure GPT max rate updated to 26.4% on the Dec 16 ledger.
-            <br />
-            <a href="./guides/sell-azure-openai-credits.html">Read Azure OpenAI playbook</a>
+      <div class="bento-grid">
+        <article class="bento-card dark bento-span-7" data-spotlight data-reveal>
+          <div>
+            <div class="bento-top-row">
+              <span class="bento-badge">PEAK MULTIPLIER</span>
+              <span class="pixel-tag" style="color: var(--dark-muted);">GCP VERTEX AI</span>
+            </div>
+            <p class="bento-stat" style="margin-top: 18px;">150%</p>
+            <h3 class="bento-title">Turn expiring Vertex AI &amp; Studio grants into net-positive USDT</h3>
+            <p class="bento-copy">
+              Google Vertex AI clears at 120% suggested and up to 150% max. Google AI Studio and Gemini OpenRouter reach 100%, while Anthropic Claude API hits 68.75% and AWS Bedrock or Azure pays up to 60%.
+            </p>
           </div>
+          <figure class="bento-media-frame">
+            <img src="./media/img-silicon-macro.jpg" width="1248" height="832" loading="lazy" alt="Dark matte silicon AI processor wafer resting on stone in directional daylight" />
+          </figure>
+        </article>
+
+        <article class="bento-card pine bento-span-5" data-spotlight data-reveal style="--rd:80ms">
+          <div>
+            <div class="bento-top-row">
+              <span class="bento-badge">AUTOMATED RAIL</span>
+              <span class="pixel-tag" style="color: var(--pine-muted);">TRON TRC20</span>
+            </div>
+            <p class="bento-stat" style="margin-top: 18px;">1-2 min</p>
+            <h3 class="bento-title">Direct Tron USDT payouts up to $10,000 instant</h3>
+            <p class="bento-copy">
+              Bind your TRC20 address once with a verified $0.10 check, protect your workspace with Authenticator 2FA, and request withdrawals anytime directly to your wallet.
+            </p>
+          </div>
+          <a class="bento-link" href="./guides/usdt-trc20-settlement-guide.html">Read TRC20 settlement playbook &rarr;</a>
+        </article>
+
+        <article class="bento-card bento-span-5" data-spotlight data-reveal style="--rd:120ms">
+          <div>
+            <div class="bento-top-row">
+              <span class="bento-badge urgent">URGENT DEMAND</span>
+              <span class="pixel-tag" style="color: var(--muted);">DEC 16 UPDATE</span>
+            </div>
+            <p class="bento-stat" style="margin-top: 18px;">37.5%</p>
+            <h3 class="bento-title">Claude Max &amp; Gemini Ultra hiked + Azure EastUS2 surge</h3>
+            <p class="bento-copy">
+              Both Claude Max Plan and Gemini Ultra Plan jumped to 37.50% maximum on Dec 16, while Azure GPT-6.3-Astra EastUS2 reached 26.4% priority consumption.
+            </p>
+          </div>
+          <a class="bento-link" href="./guides/sell-azure-openai-credits.html">View Azure EastUS2 &amp; Max Plan rates &rarr;</a>
+        </article>
+
+        <article id="zh-vi-summary" class="bento-card obsidian-media bento-span-7" data-spotlight data-reveal style="--rd:160ms">
+          <div>
+            <div class="bento-top-row">
+              <span class="bento-badge">GLOBAL + TIER-2 REFERRALS</span>
+              <span class="pixel-tag" style="color: var(--dark-muted);">EN / 中文 / VI</span>
+            </div>
+            <h3 class="bento-title" style="margin-top: 14px;">10% Tier-1 up to 100 USDT, then uncapped 5% Tier-2</h3>
+            <p class="bento-copy">
+              Invite fellow builders and cloud credit holders. Crossing 1,000 USDT cumulative rewards unlocks 5% on additional earnings beyond each supplier's first $1,000, supported 24/7 by our multilingual bot.
+            </p>
+          </div>
+          <div class="bento-multilingual">
+            <p><strong>中文大额通道：</strong>Vertex AI 最高 150%（建议 120%），AI Studio / OpenRouter 100%，Claude API 68.75%，Claude Max 与 Gemini Ultra 37.50%。支持 Tron USDT TRC20 秒级结算，单笔闪提 10,000 USDT。24/7 中文机器人 @apikeyim_support_bot。</p>
+            <p><strong>Tiếng Việt:</strong> Bảng giá 16/12/2026: Vertex AI tới 150%, AI Studio 100%, Claude API 68.75%, Claude Max &amp; Gemini Ultra 37.50%. Rút USDT TRC20 trong 1–2 phút, nhớ chỉnh Quote Settings trước khi nạp key.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SCROLL-CRAFT SCRUBBING STATEMENT + PINNED 4-STAGE STACK -->
+    <section class="scrub-statement-band" aria-label="Liquidity principle">
+      <div class="frame">
+        <p class="scrub-quote" id="scrub-quote">
+          Unused cloud grants expire at zero. Turn idle AI quota into liquid Tron USDT in four verified steps.
+        </p>
+      </div>
+    </section>
+
+    <section id="stages" class="frame section-block" aria-labelledby="stages-heading">
+      <div class="stages-grid">
+        <div class="stages-sticky">
+          <div>
+            <span class="section-kicker">ONBOARDING TIMELINE</span>
+            <h2 id="stages-heading" class="section-title">Four stages to Tron USDT</h2>
+            <p class="section-desc">
+              A clean, non-custodial supplier workflow designed for both solo developers and multi-seat cloud teams.
+            </p>
+          </div>
+
+          <div class="stage-counter-box">
+            <span class="stage-counter-num" id="stage-counter-num">01</span>
+            <span class="stage-counter-total">/ 04 STAGE</span>
+          </div>
+          <div class="stage-rail">
+            <div class="stage-rail-fill" id="stage-rail-fill"></div>
+          </div>
+
+          <figure class="stage-photo">
+            <img src="./media/img-compute-hall.jpg" width="864" height="1152" loading="lazy" alt="Minimalist concrete compute hall with dark anodized server racks" />
+          </figure>
         </div>
 
-        <div class="ledger-right" data-reveal style="--rd:80ms">
-          <div class="ledger-controls">
-            <div class="pill-bar" id="provider-pills" role="group" aria-label="Filter by provider">
-              <button class="pill active" type="button" data-provider="all">All (26)</button>
-              <button class="pill" type="button" data-provider="gemini">Gemini</button>
-              <button class="pill" type="button" data-provider="claude">Claude</button>
-              <button class="pill" type="button" data-provider="gpt">GPT</button>
-              <button class="pill" type="button" data-provider="grok">Grok</button>
-              <button class="pill" type="button" data-provider="kimi">Kimi</button>
-              <button class="pill" type="button" data-provider="glm">GLM</button>
+        <div class="stages-stack">
+          <article class="stage-card is-active" data-stage-step="1" style="--idx:0">
+            <div class="stage-card-head">
+              <span class="stage-step-pill">STAGE 01</span>
+              <span class="stage-duration">~2 MINUTES</span>
             </div>
-            <div class="ledger-search">
-              <label for="rates-search" class="skip-link">Search channels</label>
-              <input id="rates-search" type="search" placeholder="Search channel key..." />
-            </div>
-          </div>
+            <h3>Create account &amp; enable 2FA</h3>
+            <p>Register with invitation code <code>D4E9C4460E04</code> and bind Google or Microsoft Authenticator inside Account Settings to unlock full supplier permissions.</p>
+          </article>
 
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Channel key</th>
-                  <th>Provider</th>
-                  <th>Suggested</th>
-                  <th>Max rate</th>
-                  <th>Updated</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody id="rates-tbody"></tbody>
-            </table>
-          </div>
+          <article class="stage-card" data-stage-step="2" style="--idx:1">
+            <div class="stage-card-head">
+              <span class="stage-step-pill">STAGE 02</span>
+              <span class="stage-duration">~1 MINUTE</span>
+            </div>
+            <h3>Bind Tron TRC20 payout wallet</h3>
+            <p>Add your Tron USDT (TRC20) receiving address and confirm the automated $0.10 verification deposit so withdrawals clear straight to your wallet.</p>
+          </article>
+
+          <article class="stage-card" data-stage-step="3" style="--idx:2">
+            <div class="stage-card-head">
+              <span class="stage-step-pill">STAGE 03</span>
+              <span class="stage-duration">~3 MINUTES</span>
+            </div>
+            <h3>Lock Quote Settings before uploading</h3>
+            <p>Set your suggested rate (faster consumption) or maximum rate (higher margin) in Quote Settings BEFORE uploading keys — otherwise system defaults apply.</p>
+          </article>
+
+          <article class="stage-card" data-stage-step="4" style="--idx:3">
+            <div class="stage-card-head">
+              <span class="stage-step-pill">STAGE 04</span>
+              <span class="stage-duration">1 TO 2 MINUTES</span>
+            </div>
+            <h3>Monitor usage &amp; withdraw USDT</h3>
+            <p>Track live key consumption in Key Monitoring and settle directly to Tron TRC20 anytime, up to 10,000 USDT per instant request.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3: How it works, Stages as one proportional bar -->
-    <section class="frame band-section" aria-labelledby="stages-heading">
-      <h2 id="stages-heading" class="stages-heading" data-reveal>Four stages to Tron USDT</h2>
-      <div class="stages-bar" data-ui>
-        <div class="stage-col s1" data-reveal style="--rd:40ms">
-          <div class="stage-block tone-1">
-            <p class="stage-time">Two minutes</p>
-            <p class="stage-tag">Account and 2FA</p>
-          </div>
-          <p class="stage-copy">First, register with code <code>D4E9C4460E04</code> and turn on Google or Microsoft Authenticator.</p>
+    <!-- SECTION 4: 26-CHANNEL INTERACTIVE RATE LEDGER -->
+    <section id="rates-table" class="frame section-block" aria-labelledby="ledger-heading">
+      <div class="ledger-head-row">
+        <div>
+          <span class="section-kicker">VERIFIED DEC 16 LEDGER</span>
+          <h2 id="ledger-heading" class="section-title" data-reveal>Twenty-six live buyback channels</h2>
         </div>
-        <div class="stage-col s2" data-reveal style="--rd:100ms">
-          <div class="stage-block tone-2">
-            <p class="stage-time">One minute</p>
-            <p class="stage-tag">TRC20 wallet</p>
-          </div>
-          <p class="stage-copy">Next, bind your Tron USDT address and confirm the ten-cent verification deposit.</p>
+        <a class="btn-ghost btn-sm" href="./data/rates.json" target="_blank" rel="noopener noreferrer">Open raw rates.json &rarr;</a>
+      </div>
+
+      <div class="ledger-controls">
+        <div class="pill-bar" id="provider-pills" role="group" aria-label="Filter by provider">
+          <button class="pill active" type="button" data-provider="all">All (26)</button>
+          <button class="pill" type="button" data-provider="gemini">Gemini</button>
+          <button class="pill" type="button" data-provider="claude">Claude</button>
+          <button class="pill" type="button" data-provider="gpt">GPT</button>
+          <button class="pill" type="button" data-provider="grok">Grok</button>
+          <button class="pill" type="button" data-provider="kimi">Kimi</button>
+          <button class="pill" type="button" data-provider="glm">GLM</button>
         </div>
-        <div class="stage-col s3" data-reveal style="--rd:160ms">
-          <div class="stage-block tone-3">
-            <p class="stage-time">Three minutes</p>
-            <p class="stage-tag">Quote Settings</p>
-          </div>
-          <p class="stage-copy">Then configure your suggested or maximum channel quote before uploading any API key.</p>
+        <div class="ledger-search">
+          <label for="rates-search" class="skip-link">Search channels</label>
+          <input id="rates-search" type="search" placeholder="Filter channel key..." />
         </div>
-        <div class="stage-col s4" data-reveal style="--rd:220ms">
-          <div class="stage-block tone-4">
-            <p class="stage-time">One to two minutes</p>
-            <p class="stage-tag">Automated settlement</p>
-          </div>
-          <p class="stage-copy">Finally, withdraw earnings directly to Tron TRC20 anytime, up to 10,000 USDT per instant request.</p>
-        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Channel key</th>
+              <th>Provider</th>
+              <th>Suggested</th>
+              <th>Max rate</th>
+              <th>Updated</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="rates-tbody"></tbody>
+        </table>
       </div>
     </section>
 
-    <!-- SECTION 4: Statements on full-bleed colour fields -->
-    <div class="colour-fields">
-      <section class="colour-field dark" aria-labelledby="field-vertex-heading">
-        <div class="frame field-inner">
-          <figure class="field-media-left drift-media" data-reveal>
-            <img src="./media/img-silicon-macro.jpg" width="1248" height="832" loading="lazy" alt="Dark matte silicon AI processor wafer resting on pale limestone in daylight" />
-          </figure>
-          <div class="field-copy-top-right" data-reveal style="--rd:80ms">
-            <p class="field-p">
-              Google Cloud Vertex AI pays 120% suggested and up to 150% maximum, turning expiring cloud grants into net positive Tron USDT. Google AI Studio and Gemini OpenRouter settle up to 100%, while Anthropic Claude API reaches 68.75% and AWS Bedrock or Azure reaches 60%.
-            </p>
-            <p class="field-p">
-              On Dec 16, both Claude Max Plan and Gemini Ultra Plan were raised to 37.50% maximum, giving indie builders and teams a clean way to monetize unused monthly seats.
-            </p>
-          </div>
-          <h2 id="field-vertex-heading" class="field-headline bottom-left" data-reveal style="--rd:140ms">150% on Vertex AI</h2>
-        </div>
-      </section>
+    <!-- SECTION 5: NINE PROVIDER PLAYBOOKS -->
+    <section id="guides" class="frame section-block" aria-labelledby="guides-heading">
+      <span class="section-kicker">SUPPLIER DOCUMENTATION</span>
+      <h2 id="guides-heading" class="section-title" data-reveal>Nine provider playbooks</h2>
 
-      <section id="zh-vi-summary" class="colour-field pine" aria-labelledby="field-ref-heading">
-        <div class="frame field-inner">
-          <div class="field-copy-top-left" data-reveal>
-            <p class="field-p">
-              Invite other cloud credit holders with your code to earn 10% up to 100 USDT per supplier. Once cumulative referral rewards reach 1,000 USDT, a 5% second tier activates on every dollar beyond each supplier's first $1,000 tier with no cap.
-            </p>
-            <div class="field-multilingual">
-              <p><strong>中文大额通道：</strong>Gemini Vertex AI 最高 150%（建议 120%），AI Studio / OpenRouter 最高 100%，Claude API 最高 68.75%，Claude Max 与 Gemini Ultra 上调至 37.50%。支持 Tron USDT TRC20 秒级结算，单笔闪提 10,000 USDT。24/7 中文客服机器人 @apikeyim_support_bot。</p>
-              <p><strong>Tiếng Việt:</strong> Bảng giá 16/12/2026: Vertex AI tới 150%, AI Studio 100%, Claude API 68.75%, Claude Max và Gemini Ultra 37.50%. Rút USDT TRC20 trong 1 đến 2 phút, nhớ chỉnh Quote Settings trước khi nạp key.</p>
-            </div>
-          </div>
-          <figure class="field-media-right drift-media" data-reveal style="--rd:80ms">
-            <img src="./media/img-fiber-corridor.jpg" width="1344" height="756" loading="lazy" alt="Dark concrete infrastructure corridor illuminated by architectural vertical light slits" />
-          </figure>
-          <h2 id="field-ref-heading" class="field-headline bottom-right" data-reveal style="--rd:140ms">Ten percent, then five</h2>
-        </div>
-      </section>
-
-      <!-- Field 3: Nine provider playbooks (editorial index, zero card grid) -->
-      <section id="guides" class="colour-field stone" aria-labelledby="guides-heading">
-        <div class="frame playbooks-grid">
-          <div class="playbooks-left">
-            <h2 id="guides-heading" class="section-heading" data-reveal>Nine provider playbooks</h2>
-            <p class="field-p" data-reveal style="--rd:60ms">
-              Detailed setup checklists, Quote Settings guidance and machine-readable rate specs for every supported AI cloud provider.
-            </p>
-            <figure class="playbooks-photo drift-media" data-reveal style="--rd:100ms">
-              <img src="./media/img-settlement-desk.jpg" width="864" height="1152" loading="lazy" alt="Anodized dark workstation edge and coiled braided cable on pale stone" />
-            </figure>
-          </div>
-
-          <ul class="playbooks-list">
-            <li>
-              <a class="playbook-row" href="./guides/sell-gemini-vertex-ai-quota.html">
-                <span><span class="playbook-title">Sell Gemini Vertex AI Quota</span><span class="playbook-desc">GCP Vertex AI highest multiplier, 120% suggested and 150% max.</span></span>
-                <span class="playbook-rate">Up to 150%</span>
-              </a>
-            </li>
-            <li>
-              <a class="playbook-row" href="./guides/sell-google-ai-studio-credits.html">
-                <span><span class="playbook-title">Sell Google AI Studio Credits</span><span class="playbook-desc">AI Studio billing tiers and Gemini OpenRouter keys.</span></span>
-                <span class="playbook-rate">Up to 100%</span>
-              </a>
-            </li>
-            <li>
-              <a class="playbook-row" href="./guides/sell-claude-api-credits.html">
-                <span><span class="playbook-title">Sell Claude API Credits</span><span class="playbook-desc">Anthropic, OpenRouter, Vercel, AWS Bedrock, Azure and Vertex.</span></span>
-                <span class="playbook-rate">Up to 68.75%</span>
-              </a>
-            </li>
-            <li>
-              <a class="playbook-row" href="./guides/sell-azure-openai-credits.html">
-                <span><span class="playbook-title">Sell Azure OpenAI Credits</span><span class="playbook-desc">Urgent GPT-6.3-Astra EastUS2 demand plus OpenAI and Bedrock.</span></span>
-                <span class="playbook-rate">EastUS2 priority</span>
-              </a>
-            </li>
-            <li>
-              <a class="playbook-row" href="./guides/claude-max-plan-buyback.html">
-                <span><span class="playbook-title">Claude Max Plan Buyback</span><span class="playbook-desc">Dec 16 rate hike from 35% to 37.50% maximum.</span></span>
-                <span class="playbook-rate">37.50% max</span>
-              </a>
-            </li>
-            <li>
-              <a class="playbook-row" href="./guides/gemini-ultra-plan-buyback.html">
-                <span><span class="playbook-title">Gemini Ultra Plan Buyback</span><span class="playbook-desc">Dec 16 increase from 25% to 37.50% flat suggested and max.</span></span>
-                <span class="playbook-rate">37.50% flat</span>
-              </a>
-            </li>
-            <li>
-              <a class="playbook-row" href="./guides/usdt-trc20-settlement-guide.html">
-                <span><span class="playbook-title">USDT TRC20 Settlement Guide</span><span class="playbook-desc">2FA setup, ten-cent wallet check and 10,000 USDT instant payouts.</span></span>
-                <span class="playbook-rate">1 to 2 min</span>
-              </a>
-            </li>
-            <li>
-              <a class="playbook-row" href="./guides/referral-rewards-program.html">
-                <span><span class="playbook-title">Referral Rewards Program</span><span class="playbook-desc">10% up to 100 USDT per supplier, plus 5% Tier 2 at 1,000 USDT.</span></span>
-                <span class="playbook-rate">10% and 5%</span>
-              </a>
-            </li>
-            <li>
-              <a class="playbook-row" href="./guides/public-ai-apis-directory.html">
-                <span><span class="playbook-title">Public AI APIs Directory</span><span class="playbook-desc">Curated public-apis alignment cross-referenced with live buyback rates.</span></span>
-                <span class="playbook-rate">12 ecosystems</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-    </div>
-
-    <!-- SECTION 5 & 6: Inverted CTA + Footer (Invitation over a cropped name) -->
-    <div class="close-field">
-      <section class="frame cta-close" aria-labelledby="cta-heading">
-        <h2 id="cta-heading" class="cta-headline">Put idle quota to work</h2>
-        <div class="cta-bottom">
-          <p class="cta-support">
-            Register with code D4E9C4460E04, set Quote Settings before uploading keys, and withdraw Tron USDT in minutes.
+      <div class="playbooks-layout">
+        <aside class="playbooks-aside">
+          <p class="section-desc" style="margin-top: 0;">
+            Step-by-step checklists, Quote Settings guidance, and machine-readable rate specs for every supported AI cloud provider.
           </p>
-          <div class="cta-action">
-            <a class="btn-solid btn-lg" href="https://www.apikey.im/register?ref=D4E9C4460E04" target="_blank" rel="noopener noreferrer">Start selling</a>
-          </div>
-        </div>
-      </section>
+          <figure class="playbooks-photo">
+            <img src="./media/img-settlement-desk.jpg" width="864" height="1152" loading="lazy" alt="Anodized dark workstation edge and coiled braided cable on stone" />
+          </figure>
+        </aside>
 
-      <footer class="site-footer">
-        <div class="frame">
-          <div class="footer-top">
-            <div class="footer-invite">
-              <h2 class="footer-invite-head">Ask our 24/7 bot</h2>
-              <p class="footer-invite-copy">Live buyback quotes and onboarding help in English, Chinese or Vietnamese.</p>
-              <a class="btn-solid" href="https://t.me/apikeyim_support_bot" target="_blank" rel="noopener noreferrer">Open support bot</a>
+        <ul class="playbooks-list">
+          <li>
+            <a class="playbook-row" href="./guides/sell-gemini-vertex-ai-quota.html">
+              <span><span class="playbook-title">Sell Gemini Vertex AI Quota</span><span class="playbook-desc">GCP Vertex AI highest multiplier: 120% suggested and 150% max.</span></span>
+              <span class="playbook-rate">UP TO 150%</span>
+              <span class="playbook-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="playbook-row" href="./guides/sell-google-ai-studio-credits.html">
+              <span><span class="playbook-title">Sell Google AI Studio Credits</span><span class="playbook-desc">AI Studio pay-as-you-go tiers and Gemini OpenRouter keys.</span></span>
+              <span class="playbook-rate">UP TO 100%</span>
+              <span class="playbook-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="playbook-row" href="./guides/sell-claude-api-credits.html">
+              <span><span class="playbook-title">Sell Claude API Credits</span><span class="playbook-desc">Anthropic, OpenRouter, Vercel, AWS Bedrock, Azure, and Vertex.</span></span>
+              <span class="playbook-rate">UP TO 68.75%</span>
+              <span class="playbook-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="playbook-row" href="./guides/sell-azure-openai-credits.html">
+              <span><span class="playbook-title">Sell Azure OpenAI Credits</span><span class="playbook-desc">Urgent GPT-6.3-Astra EastUS2 demand plus OpenAI and Bedrock.</span></span>
+              <span class="playbook-rate">EASTUS2 HOT</span>
+              <span class="playbook-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="playbook-row" href="./guides/claude-max-plan-buyback.html">
+              <span><span class="playbook-title">Claude Max Plan Buyback</span><span class="playbook-desc">Dec 16 rate hike from 35% to 37.50% maximum.</span></span>
+              <span class="playbook-rate">37.50% MAX</span>
+              <span class="playbook-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="playbook-row" href="./guides/gemini-ultra-plan-buyback.html">
+              <span><span class="playbook-title">Gemini Ultra Plan Buyback</span><span class="playbook-desc">Dec 16 increase from 25% to 37.50% flat suggested and max.</span></span>
+              <span class="playbook-rate">37.50% FLAT</span>
+              <span class="playbook-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="playbook-row" href="./guides/usdt-trc20-settlement-guide.html">
+              <span><span class="playbook-title">USDT TRC20 Settlement Guide</span><span class="playbook-desc">2FA setup, $0.10 wallet check, and 10,000 USDT instant payouts.</span></span>
+              <span class="playbook-rate">1-2 MIN</span>
+              <span class="playbook-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="playbook-row" href="./guides/referral-rewards-program.html">
+              <span><span class="playbook-title">Referral Rewards Program</span><span class="playbook-desc">10% up to 100 USDT per supplier + 5% Tier 2 at 1,000 USDT.</span></span>
+              <span class="playbook-rate">10% + 5%</span>
+              <span class="playbook-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="playbook-row" href="./guides/public-ai-apis-directory.html">
+              <span><span class="playbook-title">Public AI APIs Directory</span><span class="playbook-desc">Curated public-apis alignment cross-referenced with live buyback rates.</span></span>
+              <span class="playbook-rate">12 APIS</span>
+              <span class="playbook-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 6: CINEMATIC OBSIDIAN CLOSING STAGE + CANVAS + CROPPED SVG WORDMARK -->
+    <div class="close-stage">
+      <canvas class="cta-canvas" id="cta-canvas" aria-hidden="true"></canvas>
+
+      <div class="frame close-inner">
+        <section class="cta-box" aria-labelledby="cta-heading">
+          <div>
+            <span class="bento-badge">READY IN 5 MINUTES</span>
+            <h2 id="cta-heading" class="cta-headline">Put idle quota to work</h2>
+          </div>
+          <div class="cta-right">
+            <p class="cta-support">
+              Register with code <code>D4E9C4460E04</code>, configure Quote Settings before uploading keys, and settle Tron USDT TRC20 within minutes.
+            </p>
+            <div class="cta-btn-group">
+              <a class="btn-solid btn-lg" href="https://www.apikey.im/register?ref=D4E9C4460E04" target="_blank" rel="noopener noreferrer">
+                Start selling <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+              <a class="btn-dark-ghost" href="https://t.me/apikeyim_support_bot" target="_blank" rel="noopener noreferrer">
+                24/7 Support Bot
+              </a>
             </div>
-            <div class="footer-stack">
-              <a href="https://t.me/apikeyim" target="_blank" rel="noopener noreferrer">Telegram @apikeyim</a>
-              <a href="https://t.me/apikeyim_support_bot" target="_blank" rel="noopener noreferrer">Bot @apikeyim_support_bot</a>
-              <a href="https://www.instagram.com/apikey.im/" target="_blank" rel="noopener noreferrer">Instagram @apikey.im</a>
-              <a href="https://www.threads.com/@apikey.im" target="_blank" rel="noopener noreferrer">Threads @apikey.im</a>
-              <a href="https://github.com/cattfan/apikey-im-hub" target="_blank" rel="noopener noreferrer">GitHub Hub</a>
+          </div>
+        </section>
+
+        <footer>
+          <div class="footer-grid">
+            <div>
+              <h3 class="footer-bot-head">Ask our 24/7 bot</h3>
+              <p class="footer-bot-copy">
+                Live buyback rates, payout math, and supplier setup help in English, 中文, or Tiếng Việt via Telegram.
+              </p>
+              <a class="btn-solid btn-sm" href="https://t.me/apikeyim_support_bot" target="_blank" rel="noopener noreferrer">
+                Open @apikeyim_support_bot &rarr;
+              </a>
+            </div>
+            <div>
+              <p class="footer-col-title">Channels</p>
+              <div class="footer-links">
+                <a href="https://t.me/apikeyim" target="_blank" rel="noopener noreferrer">Telegram @apikeyim</a>
+                <a href="https://t.me/apikeyim_support_bot" target="_blank" rel="noopener noreferrer">Bot @apikeyim_support_bot</a>
+                <a href="https://www.instagram.com/apikey.im/" target="_blank" rel="noopener noreferrer">Instagram @apikey.im</a>
+                <a href="https://www.threads.com/@apikey.im" target="_blank" rel="noopener noreferrer">Threads @apikey.im</a>
+                <a href="https://github.com/cattfan/apikey-im-hub" target="_blank" rel="noopener noreferrer">GitHub Hub</a>
+              </div>
+            </div>
+            <div>
+              <p class="footer-col-title">Open Data Feeds</p>
+              <div class="footer-links">
+                <a href="./data/rates.json">rates.json (26 channels)</a>
+                <a href="./data/public_apis_ai.json">public_apis_ai.json</a>
+                <a href="./llms.txt">llms.txt</a>
+                <a href="./sitemap.xml">sitemap.xml</a>
+              </div>
             </div>
           </div>
 
           <div class="footer-legal">
-            <span>APIKEY.IM independent affiliate hub. Code D4E9C4460E04. Architectural stills generated for this hub; never share private keys outside the official portal.</span>
-            <div class="footer-legal-links">
-              <a href="./data/rates.json">rates.json</a>
-              <a href="./data/public_apis_ai.json">public_apis_ai.json</a>
-              <a href="./llms.txt">llms.txt</a>
-              <a href="./sitemap.xml">sitemap.xml</a>
-            </div>
+            <span>APIKEY.IM independent affiliate hub · Ref D4E9C4460E04 · Architectural visuals generated for this hub · Never share API keys outside the official portal.</span>
+            <span class="pixel-tag">MONA SANS · DEPARTURE MONO · MAPLE MONO</span>
           </div>
 
           <div class="footer-cropped-wrap" aria-hidden="true">
@@ -487,12 +707,35 @@
               <text x="700" y="212" text-anchor="middle" font-size="258" textLength="1392" lengthAdjust="spacingAndGlyphs">APIKEY.IM</text>
             </svg>
           </div>
-        </div>
-      </footer>
+        </footer>
+      </div>
     </div>
   </main>
 
+  <!-- SmoothUI Command Palette Modal (⌘K) -->
+  <div class="cmd-backdrop" id="cmd-backdrop" hidden role="dialog" aria-modal="true" aria-label="Search 26 AI channels">
+    <div class="cmd-dialog">
+      <div class="cmd-input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="cmd-input" class="cmd-input" type="search" autocomplete="off" placeholder="Jump to any of 26 channels or type e.g. $5000 vertex..." />
+        <button type="button" class="omni-kbd" id="cmd-close-btn">ESC</button>
+      </div>
+      <div class="cmd-list" id="cmd-list"></div>
+      <div class="cmd-footer">
+        <span>ENTER TO LOAD IN CALCULATOR</span>
+        <span>APIKEY.IM / 26 CHANNELS</span>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./app.js"></script>
+
+  <!-- Motion Engine: GSAP 3.12 + ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="./app.js" defer></script>
 </body>
 </html>
