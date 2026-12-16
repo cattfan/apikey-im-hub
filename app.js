@@ -1,4 +1,4 @@
-/* APIKEY.IM — Direct $1 -> $0.xx Payout Examples, 26-Channel Ledger & Subtle Canvas */
+/* APIKEY.IM — Live Visual Quota-to-USDT Flow & 26-Channel Direct Rate Sheet */
 (function () {
   "use strict";
 
@@ -33,62 +33,78 @@
     ]
   };
 
-  var HERO_EXAMPLES = {
+  var FLOW_EXAMPLES = {
     vertex: {
+      channel: "gemini-google-vertex",
+      plan: "Google Vertex AI",
       usage: "$1,000",
-      multLabel: "Max rate (Vertex AI)",
-      mult: "1.50",
-      result: "$1,500 USDT",
-      perDollar: "$1 used -> $1.20 suggested / $1.50 max",
-      note: "Channel: gemini-google-vertex · Instant payouts up to $10,000 USDT"
+      multPill: "\u00d7 1.50  ($1 \u2192 $1.50)",
+      payout: "+$1,500 USDT",
+      perDollar: "$1 used \u2192 $1.20 sug / $1.50 max",
+      badge: "PEAK RATE",
+      formula: "<strong>$1,000</strong> \u00d7 <strong>1.50</strong> = <strong>$1,500 USDT</strong>"
     },
     aistudio: {
+      channel: "gemini-google-aistudio",
+      plan: "Google AI Studio",
       usage: "$1,000",
-      multLabel: "Max rate (AI Studio)",
-      mult: "1.00",
-      result: "$1,000 USDT",
-      perDollar: "$1 used -> $0.80 suggested / $1.00 max",
-      note: "Channel: gemini-google-aistudio & gemini-openrouter · 1:1 max value"
+      multPill: "\u00d7 1.00  ($1 \u2192 $1.00)",
+      payout: "+$1,000 USDT",
+      perDollar: "$1 used \u2192 $0.80 sug / $1.00 max",
+      badge: "1:1 MAX",
+      formula: "<strong>$1,000</strong> \u00d7 <strong>1.00</strong> = <strong>$1,000 USDT</strong>"
     },
     "claude-api": {
+      channel: "claude-anthropic",
+      plan: "Anthropic Claude API",
       usage: "$1,000",
-      multLabel: "Max rate (Claude API)",
-      mult: "0.6875",
-      result: "$687.50 USDT",
-      perDollar: "$1 used -> $0.55 suggested / $0.6875 max",
-      note: "Channel: claude-anthropic, claude-openrouter, claude-vercel"
+      multPill: "\u00d7 0.6875  ($1 \u2192 $0.6875)",
+      payout: "+$687.50 USDT",
+      perDollar: "$1 used \u2192 $0.55 sug / $0.6875 max",
+      badge: "HIGH DEMAND",
+      formula: "<strong>$1,000</strong> \u00d7 <strong>0.6875</strong> = <strong>$687.50 USDT</strong>"
     },
     "claude-max": {
+      channel: "claude-max-plan",
+      plan: "Claude Max Plan",
       usage: "$500",
-      multLabel: "Max rate (Claude Max)",
-      mult: "0.375",
-      result: "$187.50 USDT",
-      perDollar: "$1 used -> $0.28 suggested / $0.375 max",
-      note: "Channel: claude-max-plan · Hiked Dec 16 from 35% to 37.50%"
+      multPill: "\u00d7 0.375  ($1 \u2192 $0.375)",
+      payout: "+$187.50 USDT",
+      perDollar: "$1 used \u2192 $0.28 sug / $0.375 max",
+      badge: "HIKED DEC 16",
+      formula: "<strong>$500</strong> \u00d7 <strong>0.375</strong> = <strong>$187.50 USDT</strong>"
     },
     "gemini-ultra": {
+      channel: "gemini-ultra-plan",
+      plan: "Gemini Ultra Plan",
       usage: "$500",
-      multLabel: "Flat rate (Gemini Ultra)",
-      mult: "0.375",
-      result: "$187.50 USDT",
-      perDollar: "$1 used -> $0.375 flat suggested & max",
-      note: "Channel: gemini-ultra-plan · Hiked Dec 16 from 25% to 37.50%"
+      multPill: "\u00d7 0.375  ($1 \u2192 $0.375)",
+      payout: "+$187.50 USDT",
+      perDollar: "$1 used \u2192 $0.375 flat sug & max",
+      badge: "HIKED DEC 16",
+      formula: "<strong>$500</strong> \u00d7 <strong>0.375</strong> = <strong>$187.50 USDT</strong>"
     },
     azure: {
+      channel: "gpt-azure",
+      plan: "Azure OpenAI EastUS2",
       usage: "$2,000",
-      multLabel: "Max rate (Azure EastUS2)",
-      mult: "0.264",
-      result: "$528 USDT",
-      perDollar: "$1 used -> $0.20 suggested / $0.264 max",
-      note: "Channel: gpt-azure · Urgent GPT-6.3-Astra EastUS2 demand"
+      multPill: "\u00d7 0.264  ($1 \u2192 $0.264)",
+      payout: "+$528 USDT",
+      perDollar: "$1 used \u2192 $0.20 sug / $0.264 max",
+      badge: "URGENT EASTUS2",
+      formula: "<strong>$2,000</strong> \u00d7 <strong>0.264</strong> = <strong>$528 USDT</strong>"
     }
   };
+
+  var FLOW_ORDER = ["vertex", "aistudio", "claude-api", "claude-max", "gemini-ultra", "azure"];
 
   var state = {
     channels: FALLBACK_RATES.channels.slice(),
     publicApis: [],
     activeProvider: "all",
-    ratesQuery: ""
+    ratesQuery: "",
+    flowIndex: 0,
+    flowTimer: null
   };
 
   function fmtPct(val) {
@@ -163,27 +179,46 @@
   function activateTab(tabId) {
     var el = document.getElementById(tabId);
     if (!el) return;
-    if (el.tagName === "DETAILS") {
-      el.open = true;
-    }
+    if (el.tagName === "DETAILS") el.open = true;
     el.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  function renderHeroExample(key) {
-    var ex = HERO_EXAMPLES[key] || HERO_EXAMPLES.vertex;
-    document.querySelectorAll(".formula-pill").forEach(function (btn) {
-      btn.classList.toggle("active", btn.getAttribute("data-example") === key);
+  function renderFlowExample(key) {
+    var ex = FLOW_EXAMPLES[key] || FLOW_EXAMPLES.vertex;
+    state.flowIndex = Math.max(0, FLOW_ORDER.indexOf(key));
+    document.querySelectorAll(".flow-tab").forEach(function (btn) {
+      btn.classList.toggle("active", btn.getAttribute("data-flow") === key);
     });
-    var set = function (id, txt) {
+    var setText = function (id, txt) {
       var el = document.getElementById(id);
       if (el) el.textContent = txt;
     };
-    set("eq-usage", ex.usage);
-    set("eq-mult-label", ex.multLabel);
-    set("eq-mult", ex.mult);
-    set("eq-result", ex.result);
-    set("eq-per-dollar", ex.perDollar.replace("->", "\u2192"));
-    set("eq-note", ex.note);
+    setText("flow-channel", ex.channel);
+    setText("flow-plan-name", ex.plan);
+    setText("flow-usage", ex.usage);
+    setText("flow-mult-pill", ex.multPill);
+    setText("flow-payout", ex.payout);
+    setText("flow-per-dollar", ex.perDollar);
+    setText("flow-badge-note", ex.badge);
+    var formulaEl = document.getElementById("flow-formula-text");
+    if (formulaEl) formulaEl.innerHTML = ex.formula;
+  }
+
+  function startFlowAutoCycle() {
+    var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+    stopFlowAutoCycle();
+    state.flowTimer = setInterval(function () {
+      state.flowIndex = (state.flowIndex + 1) % FLOW_ORDER.length;
+      renderFlowExample(FLOW_ORDER[state.flowIndex]);
+    }, 4500);
+  }
+
+  function stopFlowAutoCycle() {
+    if (state.flowTimer) {
+      clearInterval(state.flowTimer);
+      state.flowTimer = null;
+    }
   }
 
   function renderRatesTable() {
@@ -211,11 +246,12 @@
       var max = Number(ch.max_rate || 0);
       var sug1k = 1000 * (sug / 100.0);
       var max1k = 1000 * (max / 100.0);
+      var barW = Math.max(8, Math.min(100, Math.round((max / 150.0) * 100)));
       var tr = document.createElement("tr");
       tr.innerHTML =
         "<td><code>" + escapeHtml(ch.channel_key) + "</code></td>" +
         "<td class=\"num\"><span>" + fmtPerDollar(sug) + "</span><span class=\"rate-pct\">(" + fmtPct(sug) + ")</span></td>" +
-        "<td class=\"num\"><span class=\"payout-chip\">" + fmtPerDollar(max) + "</span><span class=\"rate-pct\">(" + fmtPct(max) + ")</span></td>" +
+        "<td class=\"num\"><div class=\"max-cell\"><span class=\"payout-chip\">" + fmtPerDollar(max) + "</span><span class=\"rate-pct\">(" + fmtPct(max) + ")</span><span class=\"micro-bar\"><span class=\"micro-bar-fill\" style=\"width:" + barW + "%;display:block;\"></span></span></div></td>" +
         "<td class=\"num\"><strong>" + fmtUsdClean(sug1k) + " &ndash; " + fmtUsdClean(max1k) + " USDT</strong></td>";
       tbody.appendChild(tr);
     });
@@ -250,93 +286,24 @@
     if (!el) return;
     var r = calculateReferralRewards(10, 2500, 0);
     el.innerHTML =
-      "Example (10 suppliers &times; $2,500): " +
+      "10 suppliers &times; $2,500 = " +
       fmtUsdClean(r.tier1_total) + " (T1) + " +
       fmtUsdClean(r.tier2_total) + " (T2) = <strong>" +
       fmtUsdClean(r.total_rewards) + " USDT</strong>";
   }
 
-  function initSubtleHeroCanvas() {
-    var canvas = document.getElementById("hero-canvas");
-    if (!canvas || !canvas.getContext) return;
-    var ctx = canvas.getContext("2d");
-    var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var pointer = { x: 0.5, y: 0.35, tx: 0.5, ty: 0.35 };
-    var w = 0;
-    var h = 0;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    function resize() {
-      var rect = canvas.parentElement.getBoundingClientRect();
-      w = Math.max(1, Math.floor(rect.width));
-      h = Math.max(1, Math.floor(rect.height));
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    var animId = null;
-
-    function draw() {
-      animId = null;
-      var dx = pointer.tx - pointer.x;
-      var dy = pointer.ty - pointer.y;
-      pointer.x += dx * 0.14;
-      pointer.y += dy * 0.14;
-      ctx.clearRect(0, 0, w, h);
-
-      var cx = w * pointer.x;
-      var cy = h * pointer.y;
-      var grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.max(w, h) * 0.45);
-      grad.addColorStop(0, "rgba(16, 185, 129, 0.11)");
-      grad.addColorStop(1, "rgba(248, 248, 246, 0)");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
-
-      var step = 34;
-      for (var x = step * 0.5; x < w; x += step) {
-        for (var y = step * 0.5; y < h; y += step) {
-          var dist = Math.hypot(x - cx, y - cy);
-          var boost = Math.max(0, 1 - dist / 220);
-          ctx.fillStyle = boost > 0.15
-            ? "rgba(5, 150, 105, " + (0.14 + boost * 0.28).toFixed(3) + ")"
-            : "rgba(12, 13, 16, 0.065)";
-          ctx.beginPath();
-          ctx.arc(x, y, 1 + boost * 1.2, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      if (!prefersReduced && (Math.abs(dx) > 0.002 || Math.abs(dy) > 0.002)) {
-        animId = requestAnimationFrame(draw);
-      }
-    }
-
-    function scheduleDraw() {
-      if (!animId) animId = requestAnimationFrame(draw);
-    }
-
-    canvas.parentElement.addEventListener("pointermove", function (e) {
-      var rect = canvas.parentElement.getBoundingClientRect();
-      pointer.tx = (e.clientX - rect.left) / Math.max(1, rect.width);
-      pointer.ty = (e.clientY - rect.top) / Math.max(1, rect.height);
-      if (!prefersReduced) scheduleDraw();
-    }, { passive: true });
-
-    window.addEventListener("resize", function () {
-      resize();
-      draw();
-    }, { passive: true });
-    resize();
-    draw();
-  }
-
   function bindUi() {
-    document.querySelectorAll(".formula-pill").forEach(function (btn) {
+    document.querySelectorAll(".flow-tab").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        renderHeroExample(btn.getAttribute("data-example"));
+        stopFlowAutoCycle();
+        renderFlowExample(btn.getAttribute("data-flow"));
       });
     });
+
+    var board = document.querySelector(".flow-board");
+    if (board) {
+      board.addEventListener("pointerenter", stopFlowAutoCycle);
+    }
 
     document.querySelectorAll("[data-open-public-apis]").forEach(function (link) {
       link.addEventListener("click", function (e) {
@@ -355,9 +322,9 @@
         var status = document.getElementById("copy-ref-status");
         if (status) {
           status.textContent = "Copied " + code;
-          setTimeout(function () { status.textContent = "Code " + code; }, 1800);
+          setTimeout(function () { status.textContent = "Ref " + code; }, 1800);
         }
-        showToast("Copied code " + code);
+        showToast("Copied invitation code " + code);
       });
     }
 
@@ -409,10 +376,10 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     bindUi();
-    renderHeroExample("vertex");
+    renderFlowExample("vertex");
+    startFlowAutoCycle();
     renderRatesTable();
     renderReferralExample();
-    initSubtleHeroCanvas();
     loadJsonData();
     if ((window.location.hash || "").replace(/^#/, "") === "public-apis-tab") {
       activateTab("public-apis-tab");
