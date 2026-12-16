@@ -1,4 +1,4 @@
-/* APIKEY.IM AI API Payout Calculator & Public AI APIs Directory (Static Relative-Path App) */
+/* APIKEY.IM AI API Payout Calculator, Public AI APIs Explorer & Scroll Reveals */
 (function () {
   "use strict";
 
@@ -22,7 +22,7 @@
       { channel_key: "gemini-vercel", provider: "gemini", suggested_rate: 60.0, max_rate: 75.0, source_date: "2026-12-16", notes: "ocr" },
       { channel_key: "glm-azure", provider: "glm", suggested_rate: 15.0, max_rate: 19.5, source_date: "2026-12-16", notes: "ocr" },
       { channel_key: "gpt-aws-bedrock", provider: "gpt", suggested_rate: 15.0, max_rate: 18.75, source_date: "2026-12-16", notes: "ocr" },
-      { channel_key: "gpt-azure", provider: "gpt", suggested_rate: 20.0, max_rate: 24.0, source_date: "2026-12-16", notes: "ocr" },
+      { channel_key: "gpt-azure", provider: "gpt", suggested_rate: 20.0, max_rate: 26.4, source_date: "2026-12-16", notes: "ocr" },
       { channel_key: "gpt-openai", provider: "gpt", suggested_rate: 30.0, max_rate: 37.5, source_date: "2026-12-16", notes: "ocr" },
       { channel_key: "gpt-openrouter", provider: "gpt", suggested_rate: 36.0, max_rate: 45.0, source_date: "2026-12-16", notes: "ocr" },
       { channel_key: "gpt-vercel", provider: "gpt", suggested_rate: 36.0, max_rate: 45.0, source_date: "2026-12-16", notes: "ocr" },
@@ -42,7 +42,7 @@
   };
 
   function fmtPct(val) {
-    if (val === null || val === undefined || isNaN(val)) return "—";
+    if (val === null || val === undefined || isNaN(val)) return "-";
     var num = Number(val);
     return Number.isInteger(num) ? String(num) + "%" : num.toFixed(2).replace(/\.?0+$/, "") + "%";
   }
@@ -118,7 +118,7 @@
       list.forEach(function (ch) {
         var opt = document.createElement("option");
         opt.value = ch.channel_key;
-        opt.textContent = ch.channel_key + "  —  " + fmtPct(ch.suggested_rate) + " sug / " + fmtPct(ch.max_rate) + " max";
+        opt.textContent = ch.channel_key + " (" + fmtPct(ch.suggested_rate) + " suggested, " + fmtPct(ch.max_rate) + " max)";
         optgroup.appendChild(opt);
       });
       select.appendChild(optgroup);
@@ -193,11 +193,11 @@
       var row = document.createElement("div");
       row.className = "portfolio-item";
       row.innerHTML =
-        "<span><code>" + escapeHtml(entry.channel_key) + "</code> · $" + Number(entry.usage).toLocaleString("en-US") + "</span>" +
-        "<span class=\"mono\">" + fmtUsd(entry.sugUsd) + " – " + fmtUsd(entry.maxUsd) + " <button type=\"button\" class=\"portfolio-remove\" data-remove-idx=\"" + idx + "\" aria-label=\"Remove item\">&times;</button></span>";
+        "<span><code>" + escapeHtml(entry.channel_key) + "</code> ($" + Number(entry.usage).toLocaleString("en-US") + ")</span>" +
+        "<span class=\"num\">" + fmtUsd(entry.sugUsd) + " to " + fmtUsd(entry.maxUsd) + " <button type=\"button\" class=\"portfolio-remove\" data-remove-idx=\"" + idx + "\" aria-label=\"Remove item\">&times;</button></span>";
       list.appendChild(row);
     });
-    totalEl.textContent = fmtUsd(sugSum) + " – " + fmtUsd(maxSum) + " USDT";
+    totalEl.textContent = fmtUsd(sugSum) + " to " + fmtUsd(maxSum) + " USDT";
 
     list.querySelectorAll("[data-remove-idx]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -219,8 +219,8 @@
     document.getElementById("ref-total-out").textContent = fmtUsd(res.total_rewards);
     document.getElementById("ref-cumulative-label").textContent = "Cumulative: " + fmtUsd(res.cumulative);
     document.getElementById("ref-tier2-status").textContent = res.tier2_unlocked
-      ? "Tier 2 unlocked (>= 1,000 USDT)"
-      : "Locked (< 1,000 USDT threshold)";
+      ? "Tier 2 active (>= 1,000 USDT)"
+      : "Below 1,000 USDT threshold";
 
     var pct = Math.min(100, Math.round((res.cumulative / 1000.0) * 100));
     var pctEl = document.getElementById("ref-progress-pct");
@@ -253,7 +253,7 @@
     tbody.innerHTML = "";
     if (!filtered.length) {
       var emptyTr = document.createElement("tr");
-      emptyTr.innerHTML = "<td colspan=\"7\" class=\"muted\">No channels match your filter.</td>";
+      emptyTr.innerHTML = "<td colspan=\"6\">No channels match your search.</td>";
       tbody.appendChild(emptyTr);
       return;
     }
@@ -262,17 +262,13 @@
       var tr = document.createElement("tr");
       var maxPct = Number(ch.max_rate || 0);
       var barWidth = Math.max(8, Math.min(100, Math.round((maxPct / 150.0) * 100)));
-      var noteHtml = ch.channel_key === "gpt-azure"
-        ? "<span class=\"urgent-tag\">Urgent: GPT-6.3-Astra EastUS2</span>"
-        : "<span class=\"muted\">" + escapeHtml(ch.notes === "text_update" ? "Dec 16 rate hike" : "Verified ledger") + "</span>";
       tr.innerHTML =
         "<td><code>" + escapeHtml(ch.channel_key) + "</code></td>" +
-        "<td><span class=\"prov-tag\">" + escapeHtml(ch.provider.toUpperCase()) + "</span></td>" +
-        "<td class=\"mono\">" + fmtPct(ch.suggested_rate) + "</td>" +
-        "<td><div class=\"rate-bar-cell\"><strong class=\"mono\" style=\"color: var(--accent-bright); min-width: 58px;\">" + fmtPct(ch.max_rate) + "</strong><div class=\"rate-bar-track\"><div class=\"rate-bar-fill\" style=\"width:" + barWidth + "%;\"></div></div></div></td>" +
-        "<td class=\"mono muted\">" + escapeHtml(ch.source_date || "2026-12-16") + "</td>" +
-        "<td>" + noteHtml + "</td>" +
-        "<td><button type=\"button\" class=\"btn btn-ghost btn-sm\" data-calc-channel=\"" + escapeHtml(ch.channel_key) + "\">Calculate</button></td>";
+        "<td>" + escapeHtml(ch.provider.toUpperCase()) + "</td>" +
+        "<td class=\"num\">" + fmtPct(ch.suggested_rate) + "</td>" +
+        "<td><div class=\"rate-bar-cell\"><strong class=\"num\" style=\"min-width: 54px;\">" + fmtPct(ch.max_rate) + "</strong><div class=\"rate-bar-track\"><div class=\"rate-bar-fill\" style=\"width:" + barWidth + "%;\"></div></div></div></td>" +
+        "<td class=\"num\">" + escapeHtml(ch.source_date || "2026-12-16") + "</td>" +
+        "<td><button type=\"button\" class=\"row-calc-btn\" data-calc-channel=\"" + escapeHtml(ch.channel_key) + "\">Calculate</button></td>";
       tbody.appendChild(tr);
     });
 
@@ -299,22 +295,22 @@
     tbody.innerHTML = "";
     if (!rows.length) {
       var emptyTr = document.createElement("tr");
-      emptyTr.innerHTML = "<td colspan=\"6\" class=\"muted\">No matching public AI APIs found.</td>";
+      emptyTr.innerHTML = "<td colspan=\"6\">No matching public AI APIs found.</td>";
       tbody.appendChild(emptyTr);
       return;
     }
     rows.forEach(function (item) {
       var rateStr = item.max_rate !== null && item.max_rate !== undefined
         ? fmtPct(item.suggested_rate) + " / " + fmtPct(item.max_rate)
-        : "Open JSON Feed";
+        : "Open JSON feed";
       var tr = document.createElement("tr");
       tr.innerHTML =
-        "<td><a href=\"" + escapeHtml(item.docs_url) + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + escapeHtml(item.api) + "</a></td>" +
-        "<td><span class=\"prov-tag\">" + escapeHtml(item.category) + "</span></td>" +
+        "<td><a href=\"" + escapeHtml(item.docs_url) + "\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration: underline;\">" + escapeHtml(item.api) + "</a></td>" +
+        "<td>" + escapeHtml(item.category) + "</td>" +
         "<td><code>" + escapeHtml(item.auth) + "</code></td>" +
-        "<td class=\"mono muted\">" + escapeHtml(item.https) + " / " + escapeHtml(item.cors) + "</td>" +
+        "<td class=\"num\">" + escapeHtml(item.https) + " / " + escapeHtml(item.cors) + "</td>" +
         "<td><code>" + escapeHtml(item.channel_key) + "</code></td>" +
-        "<td class=\"mono\"><strong style=\"color: var(--accent-bright);\">" + rateStr + "</strong></td>";
+        "<td class=\"num\"><strong>" + rateStr + "</strong></td>";
       tbody.appendChild(tr);
     });
   }
@@ -335,6 +331,42 @@
     panel.classList.add("active");
   }
 
+  function initScrollReveals() {
+    var nodes = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
+    if (!nodes.length) return;
+
+    function revealVisible() {
+      var vh = window.innerHeight || 900;
+      var nearBottom = (window.scrollY + vh) >= (document.documentElement.scrollHeight - 160);
+      nodes.forEach(function (el) {
+        if (el.classList.contains("is-in")) return;
+        var rect = el.getBoundingClientRect();
+        if (nearBottom || rect.top <= vh + 140) {
+          el.classList.add("is-in");
+        }
+      });
+    }
+
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-in");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: "140px 0px 140px 0px", threshold: 0 }
+      );
+      nodes.forEach(function (el) { io.observe(el); });
+    }
+
+    window.addEventListener("scroll", revealVisible, { passive: true });
+    window.addEventListener("resize", revealVisible, { passive: true });
+    revealVisible();
+  }
+
   function bindUi() {
     document.querySelectorAll(".tab-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -350,13 +382,6 @@
       });
     });
 
-    document.querySelectorAll("[data-pick-channel]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var chKey = btn.getAttribute("data-pick-channel");
-        if (chKey) selectChannelAndScroll(chKey);
-      });
-    });
-
     var copyBtn = document.getElementById("copy-ref-btn");
     if (copyBtn) {
       copyBtn.addEventListener("click", function () {
@@ -366,10 +391,10 @@
         }
         var status = document.getElementById("copy-ref-status");
         if (status) {
-          status.textContent = "Copied";
-          setTimeout(function () { status.textContent = "Copy"; }, 1800);
+          status.textContent = "Copied " + code;
+          setTimeout(function () { status.textContent = "Code " + code; }, 1800);
         }
-        showToast("Copied invitation code: " + code);
+        showToast("Copied invitation code " + code);
       });
     }
 
@@ -430,7 +455,7 @@
           maxUsd: usage * (Number(ch.max_rate || 0) / 100.0)
         });
         renderPortfolio();
-        showToast("Added " + ch.channel_key + " to portfolio estimate");
+        showToast("Added " + ch.channel_key + " to stack");
       });
     }
 
@@ -482,6 +507,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     populateChannelSelect();
     bindUi();
+    initScrollReveals();
     var initialHash = (window.location.hash || "").replace(/^#/, "");
     if (initialHash === "payout-tab" || initialHash === "referral-tab" || initialHash === "public-apis-tab") {
       activateTab(initialHash);

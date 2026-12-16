@@ -66,11 +66,11 @@
 - `./data/rates.json` — Live 26-channel rate ledger JSON
 - `./data/public_apis_ai.json` — Public AI & Cloud APIs ecosystem JSON
 - `./guides/sell-claude-api-credits.html` — Sell Unused Claude API Credits for Instant USDT
-- `./guides/sell-gemini-vertex-ai-quota.html` — Monetize Google Vertex AI Gemini Quota — Up to 150% Payout
+- `./guides/sell-gemini-vertex-ai-quota.html` — Monetize Google Vertex AI Gemini Quota up to 150%
 - `./guides/sell-google-ai-studio-credits.html` — Sell Google AI Studio & Gemini OpenRouter API Credits (Up to 100%)
 - `./guides/sell-azure-openai-credits.html` — Monetize Azure OpenAI, AWS Bedrock & OpenAI GPT Credits
-- `./guides/claude-max-plan-buyback.html` — Claude Max Plan Buyback — Updated to 37.50% Max Rate
-- `./guides/gemini-ultra-plan-buyback.html` — Gemini Ultra Plan Buyback — Rate Hiked from 25% to 37.50%
-- `./guides/usdt-trc20-settlement-guide.html` — Tron USDT (TRC20) Instant Payouts — Up to 10,000 USDT in 1–2 Min
-- `./guides/referral-rewards-program.html` — APIKEY.IM Referral Program — 10% Tier 1 + 5% Unlimited Tier 2
-- `./guides/public-ai-apis-directory.html` — Public AI & Cloud APIs Directory — Monetizable Ecosystems
+- `./guides/claude-max-plan-buyback.html` — Claude Max Plan Buyback at 37.50% Max Rate
+- `./guides/gemini-ultra-plan-buyback.html` — Gemini Ultra Plan Buyback raised to 37.50%
+- `./guides/usdt-trc20-settlement-guide.html` — Tron USDT TRC20 payouts up to 10,000 USDT
+- `./guides/referral-rewards-program.html` — APIKEY.IM Referral Program: 10% Tier 1 and 5% Tier 2
+- `./guides/public-ai-apis-directory.html` — Public AI and Cloud APIs Directory
