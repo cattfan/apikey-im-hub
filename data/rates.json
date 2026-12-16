@@ -1,0 +1,335 @@
+{
+  "schema_version": "1.0",
+  "brand": "APIKEY.IM",
+  "updated_date": "2026-12-16",
+  "canonical_ref_code": "D4E9C4460E04",
+  "canonical_ref_url": "https://www.apikey.im/register?ref=D4E9C4460E04",
+  "telegram_channel": "@apikeyim",
+  "telegram_url": "https://t.me/apikeyim",
+  "channel_count": 26,
+  "channels": [
+    {
+      "channel_key": "claude-anthropic",
+      "provider": "claude",
+      "suggested_rate": 55.0,
+      "max_rate": 68.75,
+      "source_post_id": 354,
+      "source_date": "2026-12-16",
+      "notes": "ocr"
+    },
+    {
+      "channel_key": "claude-aws-bedrock",
+      "provider": "claude",
+      "suggested_rate": 48.0,
+      "max_rate": 60.0,
+      "source_post_id": 354,
+      "source_date": "2026-12-16",
+      "notes": "ocr"
+    },
+    {
+      "channel_key": "claude-azure",
+      "provider": "claude",
+      "suggested_rate": 48.0,
+      "max_rate": 60.0,
+      "source_post_id": 354,
+      "source_date": "2026-12-16",
+      "notes": "ocr"
+    },
+    {
+      "channel_key": "claude-google-vertex",
+      "provider": "claude",
+      "suggested_rate": 48.0,
+      "max_rate": 60.0,
+      "source_post_id": 354,
+      "source_date": "2026-12-16",
+      "notes": "ocr"
+    },
+    {
+      "channel_key": "claude-max-plan",
+      "provider": "claude",
+      "suggested_rate": 28.0,
+      "max_rate": 37.5,
+      "source_post_id": 355,
+      "source_date": "2026-12-16",
+      "notes": "text_update"
+    },
+    {
+      "channel_key": "claude-nousresearch",
+      "provider": "claude",
+      "suggested_rate": 35.0,
+      "max_rate": 43.75,
+      "source_post_id": 354,
+      "source_date": "2026-12-16",
+      "notes": "ocr"
+    },
+    {
+      "channel_key": "claude-opencode",
+      "provider": "claude",
+      "suggested_rate": 35.0,
+      "max_rate": 43.75,
+      "source_post_id": 354,
+      "source_date": "2026-12-16",
+      "notes": "ocr"
+    },
+    {
+      "channel_key": "claude-openrouter",
+      "provider": "claude",
+      "suggested_rate": 55.0,
+      "max_rate": 68.75,
+      "source_post_id": 354,
+      "source_date": "2026-12-16",
+      "notes": "ocr"
+    },
+    {
+      "channel_key": "claude-poe",
+      "provider": "claude",
+      "suggested_rate": 35.0,
+      "max_rate": 43.75,
+      "source_post_id": 354,
+      "source_date": "2026-12-16",
+      "notes": "ocr"
+    },
+    {
+      "channel_key": "claude-tokenrouter",
+      "provider": "claude",
+      "suggested_rate": 35.0,
+      "max_rate": 43.75,
+      "source_post_id": 354,
+      "source_date": "2026-12-16",
+      "notes": "ocr"
+    },
+    {
+      "channel_key": "claude-vercel",
+      "provider": "claude",
+      "suggested_rate": 55.0,
+      "max_rate": 68.75,
+      "source_post_id": 354,
+      "source_date": "2026-12-16",
+      "notes": "ocr"
+    },
+    {
+      "channel_key": "gemini-google-aistudio",
+      "provider": "gemini",
+      "suggested_rate": 80.0,
+      "max_rate": 100.0,
+      "source_post_id": 354,
+      "source_date": "2026-12-16",
+      "notes": "ocr"
+    },
+    {
+      "channel_key": "gemini-google-vertex",
+      "provider": "gemini",
+      "suggested_rate": 120.0,
+      "max_rate": 150.0,
+      "source_post_id": 354,
+      "source_date": "2026-12-16",
+      "notes": "ocr"
+    },
+    {
+      "channel_key": "gemini-openrouter",
+      "provider": "gemini",
+      "suggested_rate": 80.0,
+      "max_rate": 100.0,
+      "source_post_id": 354,
+      "source_date": "2026-12-16",
+      "notes": "ocr"
+    },
+    {
+      "channel_key": "gemini-ultra-plan",
+      "provider": "gemini",
+      "suggested_rate": 37.5,
+      "max_rate": 37.5,
+      "source_post_id": 357,
+      "source_date": "2026-12-16",
+      "notes": "ocr"
+    },
+    {
+      "channel_key": "gemini-vercel",
+      "provider": "gemini",
+      "suggested_rate": 60.0,
+      "max_rate": 75.0,
+      "source_post_id": 354,
+      "source_date": "2026-12-16",
+      "notes": "ocr"
+    },
+    {
+      "channel_key": "glm-azure",
+      "provider": "glm",
+      "suggested_rate": 15.0,
+      "max_rate": 19.5,
+      "source_post_id": 354,
+      "source_date": "2026-12-16",
+      "notes": "ocr"
+    },
+    {
+      "channel_key": "gpt-aws-bedrock",
+      "provider": "gpt",
+      "suggested_rate": 15.0,
+      "max_rate": 18.75,
+      "source_post_id": 354,
+      "source_date": "2026-12-16",
+      "notes": "ocr"
+    },
+    {
+      "channel_key": "gpt-azure",
+      "provider": "gpt",
+      "suggested_rate": 20.0,
+      "max_rate": 24.0,
+      "source_post_id": 354,
+      "source_date": "2026-12-16",
+      "notes": "ocr"
+    },
+    {
+      "channel_key": "gpt-openai",
+      "provider": "gpt",
+      "suggested_rate": 30.0,
+      "max_rate": 37.5,
+      "source_post_id": 354,
+      "source_date": "2026-12-16",
+      "notes": "ocr"
+    },
+    {
+      "channel_key": "gpt-openrouter",
+      "provider": "gpt",
+      "suggested_rate": 36.0,
+      "max_rate": 45.0,
+      "source_post_id": 354,
+      "source_date": "2026-12-16",
+      "notes": "ocr"
+    },
+    {
+      "channel_key": "gpt-vercel",
+      "provider": "gpt",
+      "suggested_rate": 36.0,
+      "max_rate": 45.0,
+      "source_post_id": 354,
+      "source_date": "2026-12-16",
+      "notes": "ocr"
+    },
+    {
+      "channel_key": "grok-xai",
+      "provider": "grok",
+      "suggested_rate": 24.0,
+      "max_rate": 28.8,
+      "source_post_id": 354,
+      "source_date": "2026-12-16",
+      "notes": "ocr"
+    },
+    {
+      "channel_key": "kimi-azure",
+      "provider": "kimi",
+      "suggested_rate": 16.0,
+      "max_rate": 20.0,
+      "source_post_id": 354,
+      "source_date": "2026-12-16",
+      "notes": "ocr"
+    },
+    {
+      "channel_key": "kimi-fireworks",
+      "provider": "kimi",
+      "suggested_rate": 16.0,
+      "max_rate": 20.0,
+      "source_post_id": 354,
+      "source_date": "2026-12-16",
+      "notes": "ocr"
+    },
+    {
+      "channel_key": "kimi-openrouter",
+      "provider": "kimi",
+      "suggested_rate": 16.0,
+      "max_rate": 20.0,
+      "source_post_id": 354,
+      "source_date": "2026-12-16",
+      "notes": "ocr"
+    }
+  ],
+  "settlement": {
+    "network": "USDT TRC20",
+    "instant_limit_usdt": 10000,
+    "eta": "1-2 min",
+    "quote_reminder": "Configure Quote Settings within the allowed range BEFORE uploading API keys; otherwise the system default pricing applies."
+  },
+  "referral_rules": {
+    "tier1_pct": 10.0,
+    "tier1_cap_per_supplier_usdt": 100.0,
+    "tier2_threshold_usdt": 1000.0,
+    "tier2_pct": 5.0,
+    "non_retroactive": true,
+    "withdrawals_preserve_eligibility": true,
+    "summary": "Earn 10% up to 100 USDT per referred supplier. Once cumulative referral rewards reach 1,000 USDT, unlock 5% on eligible additional earnings beyond each supplier's first tier (withdrawals preserve eligibility; previously capped rewards are non-retroactive)."
+  },
+  "urgent_demand": [
+    {
+      "channel_key": "gpt-azure",
+      "model": "GPT-6.3-Astra",
+      "region": "EastUS2",
+      "note": "Urgent high-volume supplier demand on Azure OpenAI EastUS2."
+    }
+  ],
+  "guides": [
+    {
+      "slug": "guide-01-registration",
+      "number": "01",
+      "title": "Supplier Account Registration",
+      "summary": "Create your APIKEY.IM supplier account, enter invitation code D4E9C4460E04, complete email OTP verification, and access the supplier portal.",
+      "vtt_excerpt": "How to sign up on API key. Follow these steps to create your account. First, visit the API key home page and click on the sell API credits button. Scroll down to the registration section and click on create account. Start by entering your username, display name, and a valid email address that you can access. Now, create a strong password...",
+      "vtt_present": true
+    },
+    {
+      "slug": "guide-02-security",
+      "number": "02",
+      "title": "2FA Authenticator Setup",
+      "summary": "Bind Google or Microsoft Authenticator via Account Settings -> Security Verification using email OTP before requesting USDT settlements.",
+      "vtt_excerpt": "Welcome to APIkey.im. This video explains how the supplier portal works. On the left-hand side, we have navigation menu. Let's set up our account before proceeding further. Click account settings button in the navigation menu. Setting up your account is essential for the proper functioning of the supplier portal and making settlement...",
+      "vtt_present": true
+    },
+    {
+      "slug": "guide-03-payment-address",
+      "number": "03",
+      "title": "Tron USDT TRC20 Address Binding",
+      "summary": "Bind your Tron USDT (TRC20) payout wallet address with email OTP; verification opens once payable settlements reach at least $0.10.",
+      "vtt_excerpt": "The next important thing is to configure my payment address where I can receive settlements. Make sure only to attach Tron TRC 20 address because it is the only address supported on our platform. To set your payment account, click set payment address button. Enter your Tron TRC 20 address in the given space and select email verification...",
+      "vtt_present": true
+    },
+    {
+      "slug": "guide-04-quote-settings",
+      "number": "04",
+      "title": "Quote Settings & Pricing Strategy",
+      "summary": "Set your custom channel quote within the allowed range BEFORE uploading keys (otherwise the lower system default rate applies). Use suggested rates for faster usage.",
+      "vtt_excerpt": "Now, let's see how pricing feature works in API key.im. API key.im allows suppliers to set prices of their API keys within the allowed range for each channel. The price quote sheet has channel type, official site, current quote, guidance price, allowed quote range, channel status, and actions. It is important to set quote for channels...",
+      "vtt_present": true
+    },
+    {
+      "slug": "guide-05-key-upload",
+      "number": "05",
+      "title": "Demand Broadcast & Key Upload",
+      "summary": "Check the Demand Broadcast table for high-velocity models (e.g., GPT-6.3-Astra EastUS2), upload keys under the target channel, and wait 5-15 min for online activation.",
+      "vtt_excerpt": "Before uploading keys on apikeys.im, let' see how demand works on the platform. Channels and models in demand are in the demand broadcast section. Clicking it shows the complete demand table. These models are in high demand, which means you get fast usage. OpenAI is in high demand, which means the key we are about to supply will be used...",
+      "vtt_present": true
+    },
+    {
+      "slug": "guide-06-settlements",
+      "number": "06",
+      "title": "Address Verification & Instant USDT Settlements",
+      "summary": "Confirm the 0.1 USDT micro-verification receipt, then withdraw earnings via USDT TRC20 (instant withdrawal limit up to 10,000 USDT in 1-2 minutes).",
+      "vtt_excerpt": "Let'3 see how the earnings and settlements system works in apikey.im. We were not able to verify our payment address on the account settings receiving address page because we had no available settlements at that time. As we have earnings in the supplier dashboard, we can verify our payment address. To do so, click the request payment...",
+      "vtt_present": true
+    },
+    {
+      "slug": "guide-07-referral-rewards",
+      "number": "07",
+      "title": "Referral Rewards Program (10% + 5% Tiers)",
+      "summary": "Earn 10% of each referred supplier's eligible earnings up to 100 USDT/person; at 1,000 USDT cumulative rewards, unlock 5% on additional earnings beyond each supplier's first tier.",
+      "vtt_excerpt": "Let's see how the referral system works in apikey.im. This is your invitation link. If someone registers on the platform using this link, you get rewards for it. Let me explain the rules. When someone registers through your referral link or code, you earn 10% of their eligible supplier earnings up to 100 USDT per person. Once your total...",
+      "vtt_present": true
+    },
+    {
+      "slug": "guide-08-teams",
+      "number": "08",
+      "title": "Team & Employee Restricted Access",
+      "summary": "Create restricted employee accounts inside the Team dashboard so operators can upload and monitor keys without accessing withdrawal or settlement controls.",
+      "vtt_excerpt": "You can give restricted access to team members and employees using the team feature in APIkey.im. Click create employee button to add an employee. Enter a username and a temporary password. Click create employee. A new employee account is created. You can check status by clicking view button. Employees can manage your keys using the...",
+      "vtt_present": true
+    }
+  ]
+}

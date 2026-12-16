@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>APIKEY.IM AI API Payout Calculator &amp; Public AI APIs Hub</title>
+  <meta name="description" content="Calculate verified Dec 16, 2026 payouts across all 26 Claude, Gemini, OpenAI GPT, Grok, Kimi, and GLM supplier channels with instant USDT TRC20 settlement and public-apis cross-reference." />
+  <meta name="keywords" content="APIKEY.IM calculator, sell Claude API credits, sell Gemini Vertex AI quota, sell Azure OpenAI credits, USDT TRC20, public-apis AI, API额度变现" />
+  <meta property="og:title" content="APIKEY.IM AI API Payout Calculator" />
+  <meta property="og:description" content="Live 26-channel supplier payout &amp; referral rewards calculator + Public AI APIs Directory." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="./index.html">APIKEY.IM <span>AI API Payout Hub</span></a>
+      <nav class="nav-links">
+        <a href="#calculator">Calculator</a>
+        <a href="#rates-table">26-Channel Rates</a>
+        <a href="#public-apis-tab" data-activate-tab="public-apis-tab">Public AI APIs</a>
+        <a href="#guides">Guides</a>
+        <a href="https://t.me/apikeyim" target="_blank" rel="noopener noreferrer">Telegram @apikeyim</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-stack">
+    <section class="hero card">
+      <p class="eyebrow">Verified Dec 16, 2026 Supplier Ledger · 26 Active Channels</p>
+      <h1>AI API Payout &amp; Referral Calculator</h1>
+      <p class="lead">
+        Estimate instant Tron <strong>USDT TRC20</strong> payouts for unused <strong>Google Vertex AI (up to 150%)</strong>,
+        <strong>Google AI Studio / OpenRouter Gemini (up to 100%)</strong>, <strong>Claude API (up to 68.75%)</strong>,
+        <strong>Claude Max &amp; Gemini Ultra Plans (37.50%)</strong>, and <strong>Azure OpenAI (GPT-6.3-Astra EastUS2)</strong>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://www.apikey.im/register?ref=D4E9C4460E04" target="_blank" rel="noopener noreferrer">Register on APIKEY.IM (Ref: D4E9C4460E04)</a>
+        <a class="btn btn-secondary" href="https://t.me/apikeyim" target="_blank" rel="noopener noreferrer">Join Telegram @apikeyim</a>
+        <a class="btn btn-ghost" href="./guides/public-ai-apis-directory.html">Public AI APIs Directory</a>
+      </div>
+      <div class="badge-row">
+        <span class="badge ok">USDT TRC20 Instant Payout: up to 10,000 USDT (1–2 min)</span>
+        <span class="badge warn">Urgent Demand: GPT-6.3-Astra (Azure EastUS2)</span>
+        <span class="badge">Reminder: Set Quote Settings BEFORE uploading keys</span>
+      </div>
+    </section>
+
+    <section id="calculator" class="card">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" type="button" data-tab="payout-tab">1. Supplier Payout Calculator</button>
+        <button class="tab-btn" type="button" data-tab="referral-tab">2. Referral Rewards Calculator</button>
+        <button class="tab-btn" type="button" data-tab="public-apis-tab">3. Public AI &amp; Cloud APIs (public-apis)</button>
+      </div>
+
+      <div id="payout-tab" class="tab-panel active">
+        <div class="grid-two">
+          <div>
+            <div class="field">
+              <label for="channel-select">Select Supplier Channel (26 Channels)</label>
+              <select id="channel-select"></select>
+            </div>
+            <div class="field">
+              <label for="monthly-usd">Monthly Eligible API Usage (USD)</label>
+              <input id="monthly-usd" type="number" min="0" step="50" value="1000" />
+            </div>
+            <div class="notice">
+              <strong>Quote Settings Rule (Guide 04):</strong> Always set your channel quote within the allowed range inside APIKEY.IM <em>before</em> uploading keys — otherwise system default pricing applies. Suggested rates typically consume faster; max rates maximize unit yield.
+            </div>
+          </div>
+          <div>
+            <div class="grid-three">
+              <div class="stat-box">
+                <div class="stat-label">Suggested Payout</div>
+                <div class="stat-value highlight" id="suggested-payout">$550.00 USDT</div>
+                <div class="muted" id="suggested-rate-label">Suggested rate: 55%</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Max Payout</div>
+                <div class="stat-value" id="max-payout">$687.50 USDT</div>
+                <div class="muted" id="max-rate-label">Max rate: 68.75%</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Settlement</div>
+                <div class="stat-value">1–2 min</div>
+                <div class="muted">USDT TRC20 · 10,000 limit</div>
+              </div>
+            </div>
+            <div class="security-note">
+              <strong>Security Rule:</strong> Never share API keys, passwords, or private tokens in public chats or comments. Upload keys exclusively inside the official APIKEY.IM portal.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="referral-tab" class="tab-panel">
+        <div class="grid-two">
+          <div>
+            <div class="field">
+              <label for="ref-suppliers">Number of Referred Suppliers (N)</label>
+              <input id="ref-suppliers" type="number" min="0" step="1" value="10" />
+            </div>
+            <div class="field">
+              <label for="ref-earnings">Avg Eligible Earnings per Supplier (USDT)</label>
+              <input id="ref-earnings" type="number" min="0" step="100" value="2500" />
+            </div>
+            <div class="field">
+              <label for="ref-prior">Prior Cumulative Referral Rewards Earned (USDT)</label>
+              <input id="ref-prior" type="number" min="0" step="50" value="0" />
+            </div>
+          </div>
+          <div>
+            <div class="grid-three">
+              <div class="stat-box">
+                <div class="stat-label">Tier 1 Rewards (10%, cap 100)</div>
+                <div class="stat-value" id="ref-tier1-out">$1,000.00</div>
+                <div class="muted">Up to 100 USDT / supplier</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Tier 2 Rewards (5% extra)</div>
+                <div class="stat-value highlight" id="ref-tier2-out">$75.00</div>
+                <div class="muted" id="ref-tier2-status">Tier 2 unlocked at 1,000 USDT</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Total Estimated Rewards</div>
+                <div class="stat-value highlight" id="ref-total-out">$1,075.00</div>
+                <div class="muted" id="ref-cumulative-label">Cumulative: $1,075.00</div>
+              </div>
+            </div>
+            <div class="notice">
+              <strong>Official Referral Rules (Guide 07):</strong> Tier 1 pays 10% up to 100 USDT per referred supplier. Once cumulative referral rewards reach 1,000 USDT, Tier 2 unlocks 5% on additional eligible earnings beyond each supplier's first $1,000 tier. Withdrawing rewards preserves threshold eligibility, and previously capped rewards are non-retroactive.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="public-apis-tab" class="tab-panel">
+        <p class="muted">
+          Developer resource cross-referencing <a href="https://github.com/public-apis/public-apis" target="_blank" rel="noopener noreferrer">public-apis/public-apis</a> AI, ML &amp; Cloud ecosystems with APIKEY.IM supplier buyback channels.
+        </p>
+        <div class="field">
+          <label for="public-api-search">Filter Public AI &amp; Cloud APIs</label>
+          <input id="public-api-search" type="search" placeholder="Search Vertex, Anthropic, Azure, OpenRouter, Grok, Fireworks..." />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>API</th>
+                <th>Category</th>
+                <th>Auth</th>
+                <th>HTTPS / CORS</th>
+                <th>APIKEY.IM Channel</th>
+                <th>Dec 16 Rates</th>
+              </tr>
+            </thead>
+            <tbody id="public-apis-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="rates-table" class="card">
+      <h2>All 26 Authoritative Supplier Channels (Dec 16, 2026)</h2>
+      <div class="pill-bar" id="provider-pills">
+        <button class="pill active" type="button" data-provider="all">All (26)</button>
+        <button class="pill" type="button" data-provider="gemini">Gemini</button>
+        <button class="pill" type="button" data-provider="claude">Claude</button>
+        <button class="pill" type="button" data-provider="gpt">GPT</button>
+        <button class="pill" type="button" data-provider="grok">Grok</button>
+        <button class="pill" type="button" data-provider="kimi">Kimi</button>
+        <button class="pill" type="button" data-provider="glm">GLM</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Channel Key</th>
+              <th>Provider</th>
+              <th>Suggested Rate</th>
+              <th>Max Rate</th>
+              <th>Updated</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody id="rates-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="zh-vi-summary" class="grid-two">
+      <article class="card">
+        <h2>中文大额供应商摘要 (WHALE SUPPLIER GUIDE)</h2>
+        <p class="zh-box">
+          APIKEY.IM 2026年12月16日权威回收费率：Gemini Google Vertex AI 最高 <strong>150%</strong>（建议 120%），Google AI Studio / Gemini OpenRouter 最高 <strong>100%</strong>，Anthropic / OpenRouter / Vercel Claude 最高 <strong>68.75%</strong>，AWS Bedrock / Azure / Vertex Claude 最高 <strong>60%</strong>，Claude Max Plan 与 Gemini Ultra Plan 均上调至 <strong>37.50%</strong>。支持 Tron USDT (TRC20) 秒级结算，单笔闪提高达 <strong>10,000 USDT</strong>（1–2 分钟到账）。
+        </p>
+        <p class="muted">
+          热门搜索词：Claude API 额度回收 · Gemini Vertex AI 变现 · Azure OpenAI 额度收购 · GPT-6.3-Astra EastUS2 · USDT TRC20 秒结
+        </p>
+      </article>
+      <article class="card">
+        <h2>Tiếng Việt Quick Note</h2>
+        <p class="vi-box">
+          Bảng giá chuẩn 16/12/2026: Gemini Vertex AI lên tới <strong>150%</strong>, AI Studio / OpenRouter <strong>100%</strong>, Claude Anthropic / OpenRouter / Vercel <strong>68.75%</strong>, Claude Max &amp; Gemini Ultra <strong>37.50%</strong>. Rút USDT TRC20 tức thì tới <strong>10.000 USDT</strong> (1–2 phút). Nhớ chỉnh Quote Settings trước khi upload key!
+        </p>
+        <p class="muted">
+          Đăng ký chuẩn: <a href="https://www.apikey.im/register?ref=D4E9C4460E04" target="_blank" rel="noopener noreferrer">https://www.apikey.im/register?ref=D4E9C4460E04</a> · Kênh Telegram: <a href="https://t.me/apikeyim" target="_blank" rel="noopener noreferrer">@apikeyim</a>
+        </p>
+      </article>
+    </section>
+
+    <section id="guides" class="card">
+      <h2>Programmatic SEO &amp; Supplier Guides</h2>
+      <div class="guide-cards">
+        <a class="guide-card" href="./guides/sell-claude-api-credits.html">
+          <h3>Sell Claude API Credits</h3>
+          <p class="muted">Anthropic, OpenRouter, Vercel (68.75%) &amp; Bedrock, Azure, Vertex (60%).</p>
+        </a>
+        <a class="guide-card" href="./guides/sell-gemini-vertex-ai-quota.html">
+          <h3>Sell Gemini Vertex AI Quota</h3>
+          <p class="muted">Highest payout channel up to 150% (120% suggested).</p>
+        </a>
+        <a class="guide-card" href="./guides/sell-google-ai-studio-credits.html">
+          <h3>Sell Google AI Studio Credits</h3>
+          <p class="muted">Up to 100% on AI Studio &amp; Gemini OpenRouter keys.</p>
+        </a>
+        <a class="guide-card" href="./guides/sell-azure-openai-credits.html">
+          <h3>Sell Azure OpenAI Credits</h3>
+          <p class="muted">GPT-6.3-Astra EastUS2 demand + Claude Azure up to 60%.</p>
+        </a>
+        <a class="guide-card" href="./guides/claude-max-plan-buyback.html">
+          <h3>Claude Max Plan Buyback</h3>
+          <p class="muted">Updated Dec 16 rate hike to 37.50% max (28% suggested).</p>
+        </a>
+        <a class="guide-card" href="./guides/gemini-ultra-plan-buyback.html">
+          <h3>Gemini Ultra Plan Buyback</h3>
+          <p class="muted">Hiked from 25% to 37.50% suggested &amp; max.</p>
+        </a>
+        <a class="guide-card" href="./guides/usdt-trc20-settlement-guide.html">
+          <h3>USDT TRC20 Settlement Guide</h3>
+          <p class="muted">2FA setup, $0.10 verification &amp; 10,000 USDT instant payouts.</p>
+        </a>
+        <a class="guide-card" href="./guides/referral-rewards-program.html">
+          <h3>Referral Rewards Program</h3>
+          <p class="muted">10% up to 100 USDT/supplier + 5% Tier 2 at 1,000 USDT.</p>
+        </a>
+        <a class="guide-card" href="./guides/public-ai-apis-directory.html">
+          <h3>Public AI APIs Directory</h3>
+          <p class="muted">Curated public-apis alignment with live APIKEY.IM channels.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>
+      APIKEY.IM Supplier Hub · Invitation Code: <code>D4E9C4460E04</code> ·
+      <a href="https://www.apikey.im/register?ref=D4E9C4460E04" target="_blank" rel="noopener noreferrer">Official Registration</a> ·
+      <a href="https://t.me/apikeyim" target="_blank" rel="noopener noreferrer">https://t.me/apikeyim</a> ·
+      <a href="./data/rates.json">rates.json</a> ·
+      <a href="./data/public_apis_ai.json">public_apis_ai.json</a> ·
+      <a href="./llms.txt">llms.txt</a>
+    </p>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
