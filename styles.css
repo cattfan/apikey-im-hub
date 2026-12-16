@@ -237,6 +237,8 @@ code {
 
 .brand-mark {
   display: block;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .primary-nav {
@@ -1143,11 +1145,53 @@ code {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.03em;
-  padding: 3px 8px;
+  padding: 4px 10px;
   border-radius: 4px;
   background: rgba(16, 185, 129, 0.12);
   color: var(--sig-vertex-hi);
-  border: 1px solid rgba(16, 185, 129, 0.32);
+  border: 1px solid rgba(16, 185, 129, 0.34);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.status-link:hover {
+  background: rgba(16, 185, 129, 0.24);
+  border-color: var(--sig-vertex-hi);
+  color: #ffffff;
+}
+
+.inline-ref-link code {
+  border-color: rgba(16, 185, 129, 0.42);
+  color: var(--sig-vertex-hi);
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.inline-ref-link:hover code {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: var(--sig-vertex-hi);
+}
+
+.stage-cta {
+  margin-top: auto;
+  padding-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sig-vertex-hi);
+}
+
+.stage-cta:hover {
+  text-decoration: underline;
+}
+
+.footer-brand-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.footer-brand-row .footer-heading {
+  margin-bottom: 0;
 }
 
 /* 4-STAGE BOARDING PIPELINE */

@@ -2,6 +2,8 @@
 (function () {
   "use strict";
 
+  var CANONICAL_REF_URL = "https://www.apikey.im/register?ref=D4E9C4460E04";
+
   var FALLBACK_RATES = {
     channels: [
       { channel_key: "claude-anthropic", provider: "claude", suggested_rate: 55.0, max_rate: 68.75, source_date: "2026-12-16", notes: "ocr" },
@@ -279,7 +281,7 @@
         "<td class=\"num col-sug\"><span>" + fmtPerDollar(sug) + "</span><span class=\"rate-pct\">(" + fmtPct(sug) + ")</span></td>" +
         "<td class=\"num\"><div class=\"max-cell\"><span class=\"payout-chip" + (max >= 100 ? " payout-chip-peak" : "") + "\">" + fmtPerDollar(max) + "</span><span class=\"rate-pct\">(" + fmtPct(max) + ")</span><span class=\"micro-bar\"><span class=\"micro-bar-fill\" style=\"width:" + barW + "%;background:" + meta.color + ";\"></span></span></div></td>" +
         "<td class=\"num\"><strong>" + outStr + "<span class=\"rate-pct\"> USDT</span></strong></td>" +
-        "<td class=\"num col-status\"><span class=\"status-pill\">ACTIVE</span></td>";
+        "<td class=\"num col-status\"><a class=\"status-pill status-link\" href=\"" + CANONICAL_REF_URL + "\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"Register with Ref D4E9C4460E04\">Sell &nearr;</a></td>";
       tbody.appendChild(tr);
     });
   }
