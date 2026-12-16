@@ -174,10 +174,10 @@
       "channel_key": "gpt-azure",
       "provider": "gpt",
       "suggested_rate": 20.0,
-      "max_rate": 24.0,
-      "source_post_id": 354,
+      "max_rate": 26.4,
+      "source_post_id": 359,
       "source_date": "2026-12-16",
-      "notes": "ocr"
+      "notes": "text_update"
     },
     {
       "channel_key": "gpt-openai",

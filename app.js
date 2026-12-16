@@ -36,7 +36,9 @@
   var state = {
     channels: FALLBACK_RATES.channels.slice(),
     publicApis: [],
-    activeProvider: "all"
+    activeProvider: "all",
+    ratesQuery: "",
+    portfolio: []
   };
 
   function fmtPct(val) {
@@ -48,6 +50,26 @@
   function fmtUsd(val) {
     var num = Number(val || 0);
     return "$" + num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.classList.remove("show");
+    }, 2200);
   }
 
   // Deterministic sequential supplier-by-supplier referral formula (matches SPEC.md Section 4 & catt_bot/lead_radar.py)
@@ -96,16 +118,23 @@
       list.forEach(function (ch) {
         var opt = document.createElement("option");
         opt.value = ch.channel_key;
-        opt.textContent = ch.channel_key + " (sug " + fmtPct(ch.suggested_rate) + " / max " + fmtPct(ch.max_rate) + ")";
+        opt.textContent = ch.channel_key + "  —  " + fmtPct(ch.suggested_rate) + " sug / " + fmtPct(ch.max_rate) + " max";
         optgroup.appendChild(opt);
       });
       select.appendChild(optgroup);
     });
     if (prev && state.channels.some(function (c) { return c.channel_key === prev; })) {
       select.value = prev;
-    } else if (state.channels.some(function (c) { return c.channel_key === "claude-anthropic"; })) {
-      select.value = "claude-anthropic";
+    } else if (state.channels.some(function (c) { return c.channel_key === "gemini-google-vertex"; })) {
+      select.value = "gemini-google-vertex";
     }
+  }
+
+  function syncPresetHighlight(usage) {
+    document.querySelectorAll(".preset-btn").forEach(function (btn) {
+      var val = Number(btn.getAttribute("data-preset") || 0);
+      btn.classList.toggle("active", val === usage);
+    });
   }
 
   function updatePayout() {
@@ -120,10 +149,63 @@
     var sugUsd = usage * (sugPct / 100.0);
     var maxUsd = usage * (maxPct / 100.0);
 
+    var slider = document.getElementById("monthly-slider");
+    if (slider) {
+      slider.value = String(Math.min(25000, Math.max(100, usage)));
+    }
+    var sliderLabel = document.getElementById("usage-slider-label");
+    if (sliderLabel) {
+      sliderLabel.textContent = "$" + usage.toLocaleString("en-US") + " / mo";
+    }
+    var provTag = document.getElementById("selected-provider-tag");
+    if (provTag) {
+      provTag.textContent = String(ch.provider || "").toUpperCase();
+    }
+    syncPresetHighlight(usage);
+
     document.getElementById("suggested-payout").textContent = fmtUsd(sugUsd) + " USDT";
     document.getElementById("max-payout").textContent = fmtUsd(maxUsd) + " USDT";
     document.getElementById("suggested-rate-label").textContent = "Suggested rate: " + fmtPct(sugPct);
     document.getElementById("max-rate-label").textContent = "Max rate: " + fmtPct(maxPct);
+
+    var annualEl = document.getElementById("annual-suggested-out");
+    if (annualEl) {
+      annualEl.textContent = fmtUsd(sugUsd * 12) + " USDT";
+    }
+  }
+
+  function renderPortfolio() {
+    var box = document.getElementById("portfolio-box");
+    var list = document.getElementById("portfolio-list");
+    var totalEl = document.getElementById("portfolio-total-out");
+    if (!box || !list || !totalEl) return;
+    if (!state.portfolio.length) {
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    list.innerHTML = "";
+    var sugSum = 0;
+    var maxSum = 0;
+    state.portfolio.forEach(function (entry, idx) {
+      sugSum += entry.sugUsd;
+      maxSum += entry.maxUsd;
+      var row = document.createElement("div");
+      row.className = "portfolio-item";
+      row.innerHTML =
+        "<span><code>" + escapeHtml(entry.channel_key) + "</code> · $" + Number(entry.usage).toLocaleString("en-US") + "</span>" +
+        "<span class=\"mono\">" + fmtUsd(entry.sugUsd) + " – " + fmtUsd(entry.maxUsd) + " <button type=\"button\" class=\"portfolio-remove\" data-remove-idx=\"" + idx + "\" aria-label=\"Remove item\">&times;</button></span>";
+      list.appendChild(row);
+    });
+    totalEl.textContent = fmtUsd(sugSum) + " – " + fmtUsd(maxSum) + " USDT";
+
+    list.querySelectorAll("[data-remove-idx]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var idx = Number(btn.getAttribute("data-remove-idx"));
+        state.portfolio.splice(idx, 1);
+        renderPortfolio();
+      });
+    });
   }
 
   function updateReferral() {
@@ -139,26 +221,65 @@
     document.getElementById("ref-tier2-status").textContent = res.tier2_unlocked
       ? "Tier 2 unlocked (>= 1,000 USDT)"
       : "Locked (< 1,000 USDT threshold)";
+
+    var pct = Math.min(100, Math.round((res.cumulative / 1000.0) * 100));
+    var pctEl = document.getElementById("ref-progress-pct");
+    var fillEl = document.getElementById("ref-progress-fill");
+    if (pctEl) pctEl.textContent = pct + "%";
+    if (fillEl) fillEl.style.width = pct + "%";
+  }
+
+  function selectChannelAndScroll(channelKey) {
+    var select = document.getElementById("channel-select");
+    if (!select) return;
+    activateTab("payout-tab");
+    select.value = channelKey;
+    updatePayout();
+    var calc = document.getElementById("calculator");
+    if (calc) calc.scrollIntoView({ behavior: "smooth", block: "start" });
+    showToast("Loaded " + channelKey + " into calculator");
   }
 
   function renderRatesTable() {
     var tbody = document.getElementById("rates-tbody");
     if (!tbody) return;
-    var filtered = state.activeProvider === "all"
-      ? state.channels
-      : state.channels.filter(function (c) { return c.provider === state.activeProvider; });
+    var q = (state.ratesQuery || "").trim().toLowerCase();
+    var filtered = state.channels.filter(function (c) {
+      var provOk = state.activeProvider === "all" || c.provider === state.activeProvider;
+      var qOk = !q || c.channel_key.toLowerCase().includes(q) || c.provider.toLowerCase().includes(q);
+      return provOk && qOk;
+    });
+
     tbody.innerHTML = "";
+    if (!filtered.length) {
+      var emptyTr = document.createElement("tr");
+      emptyTr.innerHTML = "<td colspan=\"7\" class=\"muted\">No channels match your filter.</td>";
+      tbody.appendChild(emptyTr);
+      return;
+    }
+
     filtered.forEach(function (ch) {
       var tr = document.createElement("tr");
-      var note = ch.channel_key === "gpt-azure" ? "Urgent: GPT-6.3-Astra EastUS2" : (ch.notes || "verified");
+      var maxPct = Number(ch.max_rate || 0);
+      var barWidth = Math.max(8, Math.min(100, Math.round((maxPct / 150.0) * 100)));
+      var noteHtml = ch.channel_key === "gpt-azure"
+        ? "<span class=\"urgent-tag\">Urgent: GPT-6.3-Astra EastUS2</span>"
+        : "<span class=\"muted\">" + escapeHtml(ch.notes === "text_update" ? "Dec 16 rate hike" : "Verified ledger") + "</span>";
       tr.innerHTML =
-        "<td><code>" + ch.channel_key + "</code></td>" +
-        "<td>" + ch.provider.toUpperCase() + "</td>" +
-        "<td>" + fmtPct(ch.suggested_rate) + "</td>" +
-        "<td><strong>" + fmtPct(ch.max_rate) + "</strong></td>" +
-        "<td>" + (ch.source_date || "2026-12-16") + "</td>" +
-        "<td>" + note + "</td>";
+        "<td><code>" + escapeHtml(ch.channel_key) + "</code></td>" +
+        "<td><span class=\"prov-tag\">" + escapeHtml(ch.provider.toUpperCase()) + "</span></td>" +
+        "<td class=\"mono\">" + fmtPct(ch.suggested_rate) + "</td>" +
+        "<td><div class=\"rate-bar-cell\"><strong class=\"mono\" style=\"color: var(--accent-bright); min-width: 58px;\">" + fmtPct(ch.max_rate) + "</strong><div class=\"rate-bar-track\"><div class=\"rate-bar-fill\" style=\"width:" + barWidth + "%;\"></div></div></div></td>" +
+        "<td class=\"mono muted\">" + escapeHtml(ch.source_date || "2026-12-16") + "</td>" +
+        "<td>" + noteHtml + "</td>" +
+        "<td><button type=\"button\" class=\"btn btn-ghost btn-sm\" data-calc-channel=\"" + escapeHtml(ch.channel_key) + "\">Calculate</button></td>";
       tbody.appendChild(tr);
+    });
+
+    tbody.querySelectorAll("[data-calc-channel]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        selectChannelAndScroll(btn.getAttribute("data-calc-channel"));
+      });
     });
   }
 
@@ -176,18 +297,24 @@
       );
     });
     tbody.innerHTML = "";
+    if (!rows.length) {
+      var emptyTr = document.createElement("tr");
+      emptyTr.innerHTML = "<td colspan=\"6\" class=\"muted\">No matching public AI APIs found.</td>";
+      tbody.appendChild(emptyTr);
+      return;
+    }
     rows.forEach(function (item) {
       var rateStr = item.max_rate !== null && item.max_rate !== undefined
         ? fmtPct(item.suggested_rate) + " / " + fmtPct(item.max_rate)
         : "Open JSON Feed";
       var tr = document.createElement("tr");
       tr.innerHTML =
-        "<td><a href=\"" + item.docs_url + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + item.api + "</a></td>" +
-        "<td>" + item.category + "</td>" +
-        "<td><code>" + item.auth + "</code></td>" +
-        "<td>" + item.https + " / " + item.cors + "</td>" +
-        "<td><code>" + item.channel_key + "</code></td>" +
-        "<td><strong>" + rateStr + "</strong></td>";
+        "<td><a href=\"" + escapeHtml(item.docs_url) + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + escapeHtml(item.api) + "</a></td>" +
+        "<td><span class=\"prov-tag\">" + escapeHtml(item.category) + "</span></td>" +
+        "<td><code>" + escapeHtml(item.auth) + "</code></td>" +
+        "<td class=\"mono muted\">" + escapeHtml(item.https) + " / " + escapeHtml(item.cors) + "</td>" +
+        "<td><code>" + escapeHtml(item.channel_key) + "</code></td>" +
+        "<td class=\"mono\"><strong style=\"color: var(--accent-bright);\">" + rateStr + "</strong></td>";
       tbody.appendChild(tr);
     });
   }
@@ -196,9 +323,15 @@
     var btn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
     var panel = document.getElementById(tabId);
     if (!btn || !panel) return;
-    document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
-    document.querySelectorAll(".tab-panel").forEach(function (p) { p.classList.remove("active"); });
+    document.querySelectorAll(".tab-btn").forEach(function (b) {
+      b.classList.remove("active");
+      b.setAttribute("aria-selected", "false");
+    });
+    document.querySelectorAll(".tab-panel").forEach(function (p) {
+      p.classList.remove("active");
+    });
     btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
     panel.classList.add("active");
   }
 
@@ -217,6 +350,29 @@
       });
     });
 
+    document.querySelectorAll("[data-pick-channel]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var chKey = btn.getAttribute("data-pick-channel");
+        if (chKey) selectChannelAndScroll(chKey);
+      });
+    });
+
+    var copyBtn = document.getElementById("copy-ref-btn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        var code = copyBtn.getAttribute("data-copy") || "D4E9C4460E04";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).catch(function () {});
+        }
+        var status = document.getElementById("copy-ref-status");
+        if (status) {
+          status.textContent = "Copied";
+          setTimeout(function () { status.textContent = "Copy"; }, 1800);
+        }
+        showToast("Copied invitation code: " + code);
+      });
+    }
+
     window.addEventListener("hashchange", function () {
       var h = (window.location.hash || "").replace(/^#/, "");
       if (h === "payout-tab" || h === "referral-tab" || h === "public-apis-tab") {
@@ -233,10 +389,58 @@
       });
     });
 
+    var ratesSearch = document.getElementById("rates-search");
+    if (ratesSearch) {
+      ratesSearch.addEventListener("input", function () {
+        state.ratesQuery = ratesSearch.value;
+        renderRatesTable();
+      });
+    }
+
     var select = document.getElementById("channel-select");
     var monthlyInput = document.getElementById("monthly-usd");
+    var slider = document.getElementById("monthly-slider");
     if (select) select.addEventListener("change", updatePayout);
     if (monthlyInput) monthlyInput.addEventListener("input", updatePayout);
+    if (slider && monthlyInput) {
+      slider.addEventListener("input", function () {
+        monthlyInput.value = slider.value;
+        updatePayout();
+      });
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (!monthlyInput) return;
+        monthlyInput.value = btn.getAttribute("data-preset") || "1000";
+        updatePayout();
+      });
+    });
+
+    var addPortBtn = document.getElementById("add-portfolio-btn");
+    if (addPortBtn && select && monthlyInput) {
+      addPortBtn.addEventListener("click", function () {
+        var ch = state.channels.find(function (c) { return c.channel_key === select.value; });
+        var usage = Math.max(0, Number(monthlyInput.value) || 0);
+        if (!ch || usage <= 0) return;
+        state.portfolio.push({
+          channel_key: ch.channel_key,
+          usage: usage,
+          sugUsd: usage * (Number(ch.suggested_rate || 0) / 100.0),
+          maxUsd: usage * (Number(ch.max_rate || 0) / 100.0)
+        });
+        renderPortfolio();
+        showToast("Added " + ch.channel_key + " to portfolio estimate");
+      });
+    }
+
+    var clearPortBtn = document.getElementById("clear-portfolio-btn");
+    if (clearPortBtn) {
+      clearPortBtn.addEventListener("click", function () {
+        state.portfolio = [];
+        renderPortfolio();
+      });
+    }
 
     ["ref-suppliers", "ref-earnings", "ref-prior"].forEach(function (id) {
       var el = document.getElementById(id);

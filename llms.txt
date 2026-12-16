@@ -29,7 +29,7 @@
 - `gemini-vercel` (gemini): suggested 60%, max 75% (source 2026-12-16)
 - `glm-azure` (glm): suggested 15%, max 19.5% (source 2026-12-16)
 - `gpt-aws-bedrock` (gpt): suggested 15%, max 18.75% (source 2026-12-16)
-- `gpt-azure` (gpt): suggested 20%, max 24% (source 2026-12-16)
+- `gpt-azure` (gpt): suggested 20%, max 26.4% (source 2026-12-16)
 - `gpt-openai` (gpt): suggested 30%, max 37.5% (source 2026-12-16)
 - `gpt-openrouter` (gpt): suggested 36%, max 45% (source 2026-12-16)
 - `gpt-vercel` (gpt): suggested 36%, max 45% (source 2026-12-16)
