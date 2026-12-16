@@ -52,7 +52,7 @@
 - Google AI Studio (Gemini API) [Machine Learning | Auth: apiKey | HTTPS: Yes | CORS: Yes] -> `gemini-google-aistudio` (80% suggested / up to 100% max payout.)
 - Anthropic Claude API [Machine Learning | Auth: apiKey | HTTPS: Yes | CORS: No] -> `claude-anthropic` (55% suggested / up to 68.75% max payout.)
 - AWS Bedrock (Claude & GPT) [Cloud Storage & File Sharing | Auth: apiKey | HTTPS: Yes | CORS: No] -> `claude-aws-bedrock` (Claude Bedrock: 48% suggested / 60% max; GPT Bedrock: 15% suggested / 18.75% max.)
-- Azure OpenAI & AI Foundry [Development | Auth: apiKey | HTTPS: Yes | CORS: No] -> `gpt-azure` (Claude Azure up to 60%; GPT Azure up to 24% (urgent GPT-6.3-Astra EastUS2 demand).)
+- Azure OpenAI & AI Foundry [Development | Auth: apiKey | HTTPS: Yes | CORS: No] -> `gpt-azure` (Claude Azure up to 60%; GPT Azure up to 26.4% (urgent GPT-6.3-Astra EastUS2 demand).)
 - OpenAI Platform API [Machine Learning | Auth: apiKey | HTTPS: Yes | CORS: No] -> `gpt-openai` (30% suggested / up to 37.5% max payout.)
 - OpenRouter Unified AI API [Development | Auth: apiKey | HTTPS: Yes | CORS: Yes] -> `gemini-openrouter` (Gemini up to 100%, Claude up to 68.75%, GPT up to 45%, Kimi up to 20%.)
 - Vercel AI Gateway [Development | Auth: apiKey | HTTPS: Yes | CORS: Yes] -> `gemini-vercel` (Gemini up to 75%, Claude up to 68.75%, GPT up to 45%.)
