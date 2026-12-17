@@ -110,27 +110,27 @@
     {
       "channel_key": "gemini-google-aistudio",
       "provider": "gemini",
-      "suggested_rate": 88.0,
+      "suggested_rate": 101.2,
       "max_rate": 101.2,
-      "source_post_id": 361,
+      "source_post_id": 366,
       "source_date": "2026-12-17",
       "notes": "ocr"
     },
     {
       "channel_key": "gemini-google-vertex",
       "provider": "gemini",
-      "suggested_rate": 132.0,
+      "suggested_rate": 151.8,
       "max_rate": 151.8,
-      "source_post_id": 361,
+      "source_post_id": 366,
       "source_date": "2026-12-17",
       "notes": "ocr"
     },
     {
       "channel_key": "gemini-openrouter",
       "provider": "gemini",
-      "suggested_rate": 88.0,
+      "suggested_rate": 101.2,
       "max_rate": 101.2,
-      "source_post_id": 361,
+      "source_post_id": 366,
       "source_date": "2026-12-17",
       "notes": "ocr"
     },
@@ -146,9 +146,9 @@
     {
       "channel_key": "gemini-vercel",
       "provider": "gemini",
-      "suggested_rate": 66.0,
+      "suggested_rate": 75.9,
       "max_rate": 75.9,
-      "source_post_id": 361,
+      "source_post_id": 366,
       "source_date": "2026-12-17",
       "notes": "ocr"
     },
