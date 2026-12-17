@@ -1,6 +1,7 @@
 # APIKEY.IM — Live 26-Channel AI Quota-to-USDT Hub & Public AI APIs Directory
 
 Live Hub & Guides: <https://cattfan.github.io/apikey-im-hub/>  
+Instant Ref Redirect: <https://cattfan.github.io/apikey-im-hub/go/> (also `/register/`)  
 Supplier Registration (Ref `D4E9C4460E04`): <https://www.apikey.im/register?ref=D4E9C4460E04>  
 Telegram Rate Channel: <https://t.me/apikeyim> (`@apikeyim`)  
 24/7 Multilingual Support Bot (EN / 中文 / VI): <https://t.me/apikeyim_support_bot> (`@apikeyim_support_bot`)  

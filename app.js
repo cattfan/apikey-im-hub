@@ -575,12 +575,50 @@
     });
   }
 
+  function hydrateHeroFromRates(data) {
+    if (!data || !Array.isArray(data.channels)) return;
+    var byKey = {};
+    data.channels.forEach(function (c) {
+      byKey[c.channel_key] = c;
+    });
+
+    if (data.updated_date) {
+      var tel = document.getElementById("telemetry-date");
+      if (tel) {
+        tel.innerHTML = "<i data-lucide=\"radio\" class=\"icon-xs\"></i> " + data.channels.length + " CHANNELS · " + data.updated_date;
+        if (window.ApikeyTech) window.ApikeyTech.renderIcons();
+      }
+      var fd = document.getElementById("footer-updated-date");
+      if (fd) fd.textContent = data.updated_date;
+    }
+
+    document.querySelectorAll("#routes-stack .route-row[data-channel-key]").forEach(function (row) {
+      var key = row.getAttribute("data-channel-key");
+      var ch = byKey[key];
+      if (!ch || typeof ch.max_rate !== "number") return;
+      var maxMult = ch.max_rate / 100;
+      var sugMult = typeof ch.suggested_rate === "number" ? ch.suggested_rate / 100 : maxMult;
+      row.setAttribute("data-rate-max", String(maxMult));
+      row.setAttribute("data-rate-sug", String(sugMult));
+
+      var sub = row.querySelector(".route-sub");
+      if (sub) {
+        sub.innerHTML = "$1 used → <strong>$" + maxMult.toFixed(maxMult * 100 % 1 === 0 ? 2 : 3).replace(/0$/, "") + "</strong> max · $" + sugMult.toFixed(2) + " sug";
+      }
+    });
+
+    var activeBtn = document.querySelector("#volume-presets .preset-btn.active");
+    var vol = activeBtn ? Number(activeBtn.getAttribute("data-volume") || 1000) : 1000;
+    applyVolumePreset(vol, true);
+  }
+
   function loadJsonData() {
     fetch("./data/rates.json")
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (data && Array.isArray(data.channels) && data.channels.length) {
           state.channels = data.channels;
+          hydrateHeroFromRates(data);
           renderRatesTable();
         }
       })
