@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "brand": "APIKEY.IM",
-  "updated_date": "2026-12-17",
+  "updated_date": "2026-12-18",
   "canonical_ref_code": "D4E9C4460E04",
   "canonical_ref_url": "https://www.apikey.im/register?ref=D4E9C4460E04",
   "telegram_channel": "@apikeyim",
@@ -13,17 +13,17 @@
       "provider": "claude",
       "suggested_rate": 60.0,
       "max_rate": 69.0,
-      "source_post_id": 361,
-      "source_date": "2026-12-17",
+      "source_post_id": 367,
+      "source_date": "2026-12-18",
       "notes": "ocr"
     },
     {
       "channel_key": "claude-aws-bedrock",
       "provider": "claude",
-      "suggested_rate": 59.8,
+      "suggested_rate": 52.0,
       "max_rate": 59.8,
-      "source_post_id": 364,
-      "source_date": "2026-12-17",
+      "source_post_id": 367,
+      "source_date": "2026-12-18",
       "notes": "ocr"
     },
     {
@@ -31,8 +31,8 @@
       "provider": "claude",
       "suggested_rate": 52.0,
       "max_rate": 59.8,
-      "source_post_id": 361,
-      "source_date": "2026-12-17",
+      "source_post_id": 367,
+      "source_date": "2026-12-18",
       "notes": "ocr"
     },
     {
@@ -40,8 +40,8 @@
       "provider": "claude",
       "suggested_rate": 52.0,
       "max_rate": 59.8,
-      "source_post_id": 361,
-      "source_date": "2026-12-17",
+      "source_post_id": 367,
+      "source_date": "2026-12-18",
       "notes": "ocr"
     },
     {
@@ -49,17 +49,17 @@
       "provider": "claude",
       "suggested_rate": 30.0,
       "max_rate": 37.5,
-      "source_post_id": 362,
-      "source_date": "2026-12-17",
-      "notes": "text_update"
+      "source_post_id": 367,
+      "source_date": "2026-12-18",
+      "notes": "ocr"
     },
     {
       "channel_key": "claude-nousresearch",
       "provider": "claude",
       "suggested_rate": 39.0,
       "max_rate": 44.85,
-      "source_post_id": 361,
-      "source_date": "2026-12-17",
+      "source_post_id": 367,
+      "source_date": "2026-12-18",
       "notes": "ocr"
     },
     {
@@ -67,17 +67,17 @@
       "provider": "claude",
       "suggested_rate": 39.0,
       "max_rate": 44.85,
-      "source_post_id": 361,
-      "source_date": "2026-12-17",
+      "source_post_id": 367,
+      "source_date": "2026-12-18",
       "notes": "ocr"
     },
     {
       "channel_key": "claude-openrouter",
       "provider": "claude",
-      "suggested_rate": 70.15,
+      "suggested_rate": 61.0,
       "max_rate": 70.15,
-      "source_post_id": 364,
-      "source_date": "2026-12-17",
+      "source_post_id": 367,
+      "source_date": "2026-12-18",
       "notes": "ocr"
     },
     {
@@ -85,8 +85,8 @@
       "provider": "claude",
       "suggested_rate": 39.0,
       "max_rate": 44.85,
-      "source_post_id": 361,
-      "source_date": "2026-12-17",
+      "source_post_id": 367,
+      "source_date": "2026-12-18",
       "notes": "ocr"
     },
     {
@@ -94,8 +94,8 @@
       "provider": "claude",
       "suggested_rate": 39.0,
       "max_rate": 44.85,
-      "source_post_id": 361,
-      "source_date": "2026-12-17",
+      "source_post_id": 367,
+      "source_date": "2026-12-18",
       "notes": "ocr"
     },
     {
@@ -103,35 +103,35 @@
       "provider": "claude",
       "suggested_rate": 60.0,
       "max_rate": 69.0,
-      "source_post_id": 361,
-      "source_date": "2026-12-17",
+      "source_post_id": 367,
+      "source_date": "2026-12-18",
       "notes": "ocr"
     },
     {
       "channel_key": "gemini-google-aistudio",
       "provider": "gemini",
-      "suggested_rate": 101.2,
+      "suggested_rate": 88.0,
       "max_rate": 101.2,
-      "source_post_id": 366,
-      "source_date": "2026-12-17",
+      "source_post_id": 367,
+      "source_date": "2026-12-18",
       "notes": "ocr"
     },
     {
       "channel_key": "gemini-google-vertex",
       "provider": "gemini",
-      "suggested_rate": 151.8,
+      "suggested_rate": 132.0,
       "max_rate": 151.8,
-      "source_post_id": 366,
-      "source_date": "2026-12-17",
+      "source_post_id": 367,
+      "source_date": "2026-12-18",
       "notes": "ocr"
     },
     {
       "channel_key": "gemini-openrouter",
       "provider": "gemini",
-      "suggested_rate": 101.2,
+      "suggested_rate": 88.0,
       "max_rate": 101.2,
-      "source_post_id": 366,
-      "source_date": "2026-12-17",
+      "source_post_id": 367,
+      "source_date": "2026-12-18",
       "notes": "ocr"
     },
     {
@@ -139,17 +139,17 @@
       "provider": "gemini",
       "suggested_rate": 30.0,
       "max_rate": 37.5,
-      "source_post_id": 362,
-      "source_date": "2026-12-17",
-      "notes": "text_update"
+      "source_post_id": 367,
+      "source_date": "2026-12-18",
+      "notes": "ocr"
     },
     {
       "channel_key": "gemini-vercel",
       "provider": "gemini",
-      "suggested_rate": 75.9,
+      "suggested_rate": 66.0,
       "max_rate": 75.9,
-      "source_post_id": 366,
-      "source_date": "2026-12-17",
+      "source_post_id": 367,
+      "source_date": "2026-12-18",
       "notes": "ocr"
     },
     {
@@ -157,8 +157,8 @@
       "provider": "glm",
       "suggested_rate": 15.0,
       "max_rate": 19.5,
-      "source_post_id": 361,
-      "source_date": "2026-12-17",
+      "source_post_id": 367,
+      "source_date": "2026-12-18",
       "notes": "ocr"
     },
     {
@@ -166,17 +166,17 @@
       "provider": "gpt",
       "suggested_rate": 17.0,
       "max_rate": 19.55,
-      "source_post_id": 361,
-      "source_date": "2026-12-17",
+      "source_post_id": 367,
+      "source_date": "2026-12-18",
       "notes": "ocr"
     },
     {
       "channel_key": "gpt-azure",
       "provider": "gpt",
-      "suggested_rate": 22.0,
-      "max_rate": 25.3,
-      "source_post_id": 361,
-      "source_date": "2026-12-17",
+      "suggested_rate": 21.6,
+      "max_rate": 24.84,
+      "source_post_id": 367,
+      "source_date": "2026-12-18",
       "notes": "ocr"
     },
     {
@@ -184,8 +184,8 @@
       "provider": "gpt",
       "suggested_rate": 38.0,
       "max_rate": 43.7,
-      "source_post_id": 361,
-      "source_date": "2026-12-17",
+      "source_post_id": 367,
+      "source_date": "2026-12-18",
       "notes": "ocr"
     },
     {
@@ -193,8 +193,8 @@
       "provider": "gpt",
       "suggested_rate": 39.0,
       "max_rate": 44.85,
-      "source_post_id": 361,
-      "source_date": "2026-12-17",
+      "source_post_id": 367,
+      "source_date": "2026-12-18",
       "notes": "ocr"
     },
     {
@@ -202,8 +202,8 @@
       "provider": "gpt",
       "suggested_rate": 36.0,
       "max_rate": 45.0,
-      "source_post_id": 361,
-      "source_date": "2026-12-17",
+      "source_post_id": 367,
+      "source_date": "2026-12-18",
       "notes": "ocr"
     },
     {
@@ -211,8 +211,8 @@
       "provider": "grok",
       "suggested_rate": 22.0,
       "max_rate": 25.3,
-      "source_post_id": 361,
-      "source_date": "2026-12-17",
+      "source_post_id": 367,
+      "source_date": "2026-12-18",
       "notes": "ocr"
     },
     {
@@ -220,8 +220,8 @@
       "provider": "kimi",
       "suggested_rate": 16.0,
       "max_rate": 20.0,
-      "source_post_id": 361,
-      "source_date": "2026-12-17",
+      "source_post_id": 367,
+      "source_date": "2026-12-18",
       "notes": "ocr"
     },
     {
@@ -229,8 +229,8 @@
       "provider": "kimi",
       "suggested_rate": 16.0,
       "max_rate": 20.0,
-      "source_post_id": 361,
-      "source_date": "2026-12-17",
+      "source_post_id": 367,
+      "source_date": "2026-12-18",
       "notes": "ocr"
     },
     {
@@ -238,8 +238,8 @@
       "provider": "kimi",
       "suggested_rate": 16.0,
       "max_rate": 20.0,
-      "source_post_id": 361,
-      "source_date": "2026-12-17",
+      "source_post_id": 367,
+      "source_date": "2026-12-18",
       "notes": "ocr"
     }
   ],
