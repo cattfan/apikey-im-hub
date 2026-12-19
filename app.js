@@ -590,6 +590,24 @@
       }
       var fd = document.getElementById("footer-updated-date");
       if (fd) fd.textContent = data.updated_date;
+      var rd = document.getElementById("rates-updated-date");
+      if (rd) rd.textContent = data.updated_date;
+    }
+
+    var pillVertex = document.getElementById("ex-pill-vertex");
+    if (pillVertex && byKey["gemini-google-vertex"]) {
+      var vm = byKey["gemini-google-vertex"].max_rate / 100;
+      pillVertex.innerHTML = "<strong>Vertex AI:</strong> $1,000 × " + fmtMult(vm) + " = <em>" + fmtUsdClean(1000 * vm) + " USDT</em>";
+    }
+    var pillCm = document.getElementById("ex-pill-claude-max");
+    if (pillCm && byKey["claude-max-plan"]) {
+      var cm = byKey["claude-max-plan"].max_rate / 100;
+      pillCm.innerHTML = "<strong>Claude Max:</strong> $500 × " + fmtMult(cm) + " = <em>" + fmtUsdClean(500 * cm) + " USDT</em>";
+    }
+    var pillAz = document.getElementById("ex-pill-azure");
+    if (pillAz && byKey["gpt-azure"]) {
+      var am = byKey["gpt-azure"].max_rate / 100;
+      pillAz.innerHTML = "<strong>Azure EastUS2:</strong> $2,000 × " + fmtMult(am) + " = <em>" + fmtUsdClean(2000 * am) + " USDT</em>";
     }
 
     if (byKey["gemini-google-vertex"] && typeof byKey["gemini-google-vertex"].max_rate === "number") {

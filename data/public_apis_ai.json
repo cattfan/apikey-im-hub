@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "source_project": "https://github.com/public-apis/public-apis",
-  "updated_date": "2026-12-18",
+  "updated_date": "2026-12-19",
   "canonical_ref_code": "D4E9C4460E04",
   "canonical_ref_url": "https://www.apikey.im/register?ref=D4E9C4460E04",
   "telegram_url": "https://t.me/apikeyim",
@@ -22,9 +22,9 @@
       "docs_url": "https://cloud.google.com/vertex-ai/generative-ai/docs",
       "description": "Enterprise GCP Gemini models & quota ecosystem eligible for highest Vertex AI supplier buyback",
       "monetization_note": "Highest Dec 16 payout tier: 120% suggested / up to 150% max.",
-      "suggested_rate": 132.0,
+      "suggested_rate": 151.8,
       "max_rate": 151.8,
-      "source_date": "2026-12-18"
+      "source_date": "2026-12-19"
     },
     {
       "api": "Google AI Studio (Gemini API)",
@@ -37,9 +37,9 @@
       "docs_url": "https://ai.google.dev/gemini-api/docs",
       "description": "Developer Gemini API keys & pay-as-you-go tiers monetizable via APIKEY.IM",
       "monetization_note": "80% suggested / up to 100% max payout.",
-      "suggested_rate": 88.0,
+      "suggested_rate": 101.2,
       "max_rate": 101.2,
-      "source_date": "2026-12-18"
+      "source_date": "2026-12-19"
     },
     {
       "api": "Anthropic Claude API",
@@ -54,7 +54,7 @@
       "monetization_note": "55% suggested / up to 68.75% max payout.",
       "suggested_rate": 60.0,
       "max_rate": 69.0,
-      "source_date": "2026-12-18"
+      "source_date": "2026-12-19"
     },
     {
       "api": "AWS Bedrock (Claude & GPT)",
@@ -69,7 +69,7 @@
       "monetization_note": "Claude Bedrock: 48% suggested / 60% max; GPT Bedrock: 15% suggested / 18.75% max.",
       "suggested_rate": 52.0,
       "max_rate": 59.8,
-      "source_date": "2026-12-18"
+      "source_date": "2026-12-19"
     },
     {
       "api": "Azure OpenAI & AI Foundry",
@@ -84,7 +84,7 @@
       "monetization_note": "Claude Azure up to 60%; GPT Azure up to 26.4% (urgent GPT-6.3-Astra EastUS2 demand).",
       "suggested_rate": 21.6,
       "max_rate": 24.84,
-      "source_date": "2026-12-18"
+      "source_date": "2026-12-19"
     },
     {
       "api": "OpenAI Platform API",
@@ -99,7 +99,7 @@
       "monetization_note": "30% suggested / up to 37.5% max payout.",
       "suggested_rate": 38.0,
       "max_rate": 43.7,
-      "source_date": "2026-12-18"
+      "source_date": "2026-12-19"
     },
     {
       "api": "OpenRouter Unified AI API",
@@ -112,9 +112,9 @@
       "docs_url": "https://openrouter.ai/docs/quick-start",
       "description": "Multi-model router supporting Gemini, Claude, GPT, and Kimi API keys",
       "monetization_note": "Gemini up to 100%, Claude up to 68.75%, GPT up to 45%, Kimi up to 20%.",
-      "suggested_rate": 88.0,
+      "suggested_rate": 101.2,
       "max_rate": 101.2,
-      "source_date": "2026-12-18"
+      "source_date": "2026-12-19"
     },
     {
       "api": "Vercel AI Gateway",
@@ -127,9 +127,9 @@
       "docs_url": "https://vercel.com/docs/ai-gateway",
       "description": "Vercel AI SDK & gateway credits for Gemini, Claude, and GPT routing",
       "monetization_note": "Gemini up to 75%, Claude up to 68.75%, GPT up to 45%.",
-      "suggested_rate": 66.0,
+      "suggested_rate": 75.9,
       "max_rate": 75.9,
-      "source_date": "2026-12-18"
+      "source_date": "2026-12-19"
     },
     {
       "api": "xAI Grok API",
@@ -144,7 +144,7 @@
       "monetization_note": "24% suggested / up to 28.8% max payout.",
       "suggested_rate": 22.0,
       "max_rate": 25.3,
-      "source_date": "2026-12-18"
+      "source_date": "2026-12-19"
     },
     {
       "api": "Fireworks AI (Kimi)",
@@ -159,7 +159,7 @@
       "monetization_note": "16% suggested / up to 20% max payout.",
       "suggested_rate": 16.0,
       "max_rate": 20.0,
-      "source_date": "2026-12-18"
+      "source_date": "2026-12-19"
     },
     {
       "api": "Nous Research & Poe / OpenCode / TokenRouter",
@@ -174,7 +174,7 @@
       "monetization_note": "35% suggested / up to 43.75% max payout across Nous, OpenCode, Poe, TokenRouter.",
       "suggested_rate": 39.0,
       "max_rate": 44.85,
-      "source_date": "2026-12-18"
+      "source_date": "2026-12-19"
     },
     {
       "api": "APIKEY.IM Live Supplier Rates Feed",
@@ -187,9 +187,9 @@
       "docs_url": "https://github.com/public-apis/public-apis",
       "description": "Static JSON feed of 26 AI API supplier buyback rates across Claude, Gemini, GPT, Grok, Kimi, GLM",
       "monetization_note": "Open developer JSON feed at ./data/rates.json aligned with public-apis specs.",
-      "suggested_rate": 132.0,
+      "suggested_rate": 151.8,
       "max_rate": 151.8,
-      "source_date": "2026-12-18"
+      "source_date": "2026-12-19"
     }
   ]
 }

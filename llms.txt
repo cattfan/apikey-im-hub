@@ -6,37 +6,37 @@
 - Registration URL: https://www.apikey.im/register?ref=D4E9C4460E04
 - Invitation / Ref Code: D4E9C4460E04
 - Official Telegram Channel: https://t.me/apikeyim (@apikeyim)
-- Last Verified Rate Date: 2026-12-18
+- Last Verified Rate Date: 2026-12-19
 - Settlement Network: USDT TRC20 (Instant withdrawal limit: 10000 USDT, ETA 1-2 min)
 - Quote Settings Rule: Configure Quote Settings within the allowed range BEFORE uploading API keys; otherwise the system default pricing applies.
 
 ## Authoritative Supplier Rates (26 Channels)
-- `claude-anthropic` (claude): suggested 60%, max 69% (source 2026-12-18)
-- `claude-aws-bedrock` (claude): suggested 52%, max 59.8% (source 2026-12-18)
-- `claude-azure` (claude): suggested 52%, max 59.8% (source 2026-12-18)
-- `claude-google-vertex` (claude): suggested 52%, max 59.8% (source 2026-12-18)
-- `claude-max-plan` (claude): suggested 30%, max 37.5% (source 2026-12-18)
-- `claude-nousresearch` (claude): suggested 39%, max 44.85% (source 2026-12-18)
-- `claude-opencode` (claude): suggested 39%, max 44.85% (source 2026-12-18)
-- `claude-openrouter` (claude): suggested 61%, max 70.15% (source 2026-12-18)
-- `claude-poe` (claude): suggested 39%, max 44.85% (source 2026-12-18)
-- `claude-tokenrouter` (claude): suggested 39%, max 44.85% (source 2026-12-18)
-- `claude-vercel` (claude): suggested 60%, max 69% (source 2026-12-18)
-- `gemini-google-aistudio` (gemini): suggested 88%, max 101.2% (source 2026-12-18)
-- `gemini-google-vertex` (gemini): suggested 132%, max 151.8% (source 2026-12-18)
-- `gemini-openrouter` (gemini): suggested 88%, max 101.2% (source 2026-12-18)
-- `gemini-ultra-plan` (gemini): suggested 30%, max 37.5% (source 2026-12-18)
-- `gemini-vercel` (gemini): suggested 66%, max 75.9% (source 2026-12-18)
-- `glm-azure` (glm): suggested 15%, max 19.5% (source 2026-12-18)
-- `gpt-aws-bedrock` (gpt): suggested 17%, max 19.55% (source 2026-12-18)
-- `gpt-azure` (gpt): suggested 21.6%, max 24.84% (source 2026-12-18)
-- `gpt-openai` (gpt): suggested 38%, max 43.7% (source 2026-12-18)
-- `gpt-openrouter` (gpt): suggested 39%, max 44.85% (source 2026-12-18)
-- `gpt-vercel` (gpt): suggested 36%, max 45% (source 2026-12-18)
-- `grok-xai` (grok): suggested 22%, max 25.3% (source 2026-12-18)
-- `kimi-azure` (kimi): suggested 16%, max 20% (source 2026-12-18)
-- `kimi-fireworks` (kimi): suggested 16%, max 20% (source 2026-12-18)
-- `kimi-openrouter` (kimi): suggested 16%, max 20% (source 2026-12-18)
+- `claude-anthropic` (claude): suggested 60%, max 69% (source 2026-12-19)
+- `claude-aws-bedrock` (claude): suggested 52%, max 59.8% (source 2026-12-19)
+- `claude-azure` (claude): suggested 52%, max 59.8% (source 2026-12-19)
+- `claude-google-vertex` (claude): suggested 52%, max 59.8% (source 2026-12-19)
+- `claude-max-plan` (claude): suggested 30%, max 37.5% (source 2026-12-19)
+- `claude-nousresearch` (claude): suggested 39%, max 44.85% (source 2026-12-19)
+- `claude-opencode` (claude): suggested 39%, max 44.85% (source 2026-12-19)
+- `claude-openrouter` (claude): suggested 61%, max 70.15% (source 2026-12-19)
+- `claude-poe` (claude): suggested 39%, max 44.85% (source 2026-12-19)
+- `claude-tokenrouter` (claude): suggested 39%, max 44.85% (source 2026-12-19)
+- `claude-vercel` (claude): suggested 60%, max 69% (source 2026-12-19)
+- `gemini-google-aistudio` (gemini): suggested 101.2%, max 101.2% (source 2026-12-19)
+- `gemini-google-vertex` (gemini): suggested 151.8%, max 151.8% (source 2026-12-19)
+- `gemini-openrouter` (gemini): suggested 101.2%, max 101.2% (source 2026-12-19)
+- `gemini-ultra-plan` (gemini): suggested 30%, max 37.5% (source 2026-12-19)
+- `gemini-vercel` (gemini): suggested 75.9%, max 75.9% (source 2026-12-19)
+- `glm-azure` (glm): suggested 15%, max 19.5% (source 2026-12-19)
+- `gpt-aws-bedrock` (gpt): suggested 17%, max 19.55% (source 2026-12-19)
+- `gpt-azure` (gpt): suggested 21.6%, max 24.84% (source 2026-12-19)
+- `gpt-openai` (gpt): suggested 38%, max 43.7% (source 2026-12-19)
+- `gpt-openrouter` (gpt): suggested 39%, max 44.85% (source 2026-12-19)
+- `gpt-vercel` (gpt): suggested 36%, max 45% (source 2026-12-19)
+- `grok-xai` (grok): suggested 22%, max 25.3% (source 2026-12-19)
+- `kimi-azure` (kimi): suggested 16%, max 20% (source 2026-12-19)
+- `kimi-fireworks` (kimi): suggested 16%, max 20% (source 2026-12-19)
+- `kimi-openrouter` (kimi): suggested 16%, max 20% (source 2026-12-19)
 
 ## Urgent High-Demand Notice
 - `gpt-azure` — GPT-6.3-Astra (EastUS2): Urgent high-volume supplier demand on Azure OpenAI EastUS2.
@@ -65,12 +65,12 @@
 - `./index.html` — Interactive AI API Payout & Referral Calculator
 - `./data/rates.json` — Live 26-channel rate ledger JSON
 - `./data/public_apis_ai.json` — Public AI & Cloud APIs ecosystem JSON
-- `./guides/sell-claude-api-credits.html` — Sell Unused Claude API Credits for Instant USDT
-- `./guides/sell-gemini-vertex-ai-quota.html` — Monetize Google Vertex AI Gemini Quota up to 150%
-- `./guides/sell-google-ai-studio-credits.html` — Sell Google AI Studio & Gemini OpenRouter API Credits (Up to 100%)
+- `./guides/sell-claude-api-credits.html` — Sell Unused Claude API Credits (Up to 70.15% USDT)
+- `./guides/sell-gemini-vertex-ai-quota.html` — Monetize Google Vertex AI Gemini Quota up to 151.8%
+- `./guides/sell-google-ai-studio-credits.html` — Sell Google AI Studio & Gemini OpenRouter Credits (Up to 101.2%)
 - `./guides/sell-azure-openai-credits.html` — Monetize Azure OpenAI, AWS Bedrock & OpenAI GPT Credits
-- `./guides/claude-max-plan-buyback.html` — Claude Max Plan Buyback at 37.50% Max Rate
-- `./guides/gemini-ultra-plan-buyback.html` — Gemini Ultra Plan Buyback raised to 37.50%
+- `./guides/claude-max-plan-buyback.html` — Claude Max Plan Buyback at 37.5% Max Rate
+- `./guides/gemini-ultra-plan-buyback.html` — Gemini Ultra Plan Buyback at 37.5% Max Rate
 - `./guides/usdt-trc20-settlement-guide.html` — Tron USDT TRC20 payouts up to 10,000 USDT
 - `./guides/referral-rewards-program.html` — APIKEY.IM Referral Program: 10% Tier 1 and 5% Tier 2
 - `./guides/public-ai-apis-directory.html` — Public AI and Cloud APIs Directory
