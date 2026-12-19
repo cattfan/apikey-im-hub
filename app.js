@@ -592,6 +592,14 @@
       if (fd) fd.textContent = data.updated_date;
     }
 
+    if (byKey["gemini-google-vertex"] && typeof byKey["gemini-google-vertex"].max_rate === "number") {
+      var peak = byKey["gemini-google-vertex"].max_rate / 100;
+      var peakEl = document.getElementById("hero-peak-usdt");
+      if (peakEl) {
+        peakEl.textContent = "$" + peak.toFixed(peak * 100 % 1 === 0 ? 2 : 3).replace(/0$/, "") + " USDT";
+      }
+    }
+
     document.querySelectorAll("#routes-stack .route-row[data-channel-key]").forEach(function (row) {
       var key = row.getAttribute("data-channel-key");
       var ch = byKey[key];
